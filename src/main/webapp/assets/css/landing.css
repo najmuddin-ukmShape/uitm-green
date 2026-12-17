@@ -877,24 +877,41 @@ h2 em {
     box-shadow:0 16px 40px #203b2a06;
 }
 
-.venue-visual {
-    margin:0;
-    background:#edf3e2;
-    border-bottom:1px solid #e1e8d8;
+.venue-banner {
+    margin:38px var(--content-gutter) 0;
 }
 
-.venue-visual>svg {
+.venue-banner img {
+    display:block;
     width:100%;
     height:auto;
+    aspect-ratio:2 / 1;
+    object-fit:cover;
+    object-position:center 55%;
+    border-radius:18px;
 }
 
-.venue-visual figcaption {
-    padding:12px 24px;
-    text-align:right;
-    font-size:7px;
-    font-weight:500;
-    letter-spacing:1px;
-    color:#61744f;
+.venue-banner figcaption {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px 20px;
+    padding:12px 0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+}
+
+.venue-banner figcaption a {
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+@media(max-width:700px) {
+    .venue-banner img {
+        aspect-ratio:1131 / 848;
+        border-radius:12px;
+    }
 }
 
 .venue-content {
@@ -922,6 +939,12 @@ h2 em {
     font-size:11px;
     color:#69765f;
     margin-bottom:18px;
+}
+
+.venue-content h4 {
+    margin:22px 0 8px;
+    font-size:14px;
+    font-weight:600;
 }
 
 .venue-content>p:not(.venue-address) {

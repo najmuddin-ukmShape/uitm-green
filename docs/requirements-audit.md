@@ -23,16 +23,16 @@ Source: `CSC584 INDIVIDUAL ASSIGNMENT SEP 2026-FEB 2027.docx.pdf`, Detailed Requ
 | --- | --- | --- |
 | Five public pages | Present | All five public JSP routes exist, including `developer.jsp` (Meet the Developer). |
 | Consistent navigation and footer on every page | Present on implemented pages | Shared JSP fragments provide identical navigation/footer and page-specific `aria-current="page"` states. Developer also includes these shared fragments. |
-| Home: real Amphitheatre banner photograph | Missing | Floating-island art and venue illustration are concepts, explicitly labelled. Neither is a photograph of the actual venue. |
+| Home: real Amphitheatre banner photograph | Present | Full-width local photo banner shows the venue's stepped seating during Rhythmba 2024, credited and linked to UiTM NewsHub. The separate floating-island hero remains explicitly labelled concept art. Source and rights notes: `docs/venue-sources.md`. |
 | Home: clear event title and venue | Present | Tree Planting Volunteer Program, Amphitheatre, UiTM Shah Alam appear in the event information. |
 | Home: event date and time | Missing | Both remain "To be announced". Supply actual event details. |
 | Home: Register as Volunteer button opens form | Present | Multiple buttons open the native registration dialog. |
-| Home: overview explaining why FSKM chose Amphitheatre | Partial | Overview describes the initiative and venue as a gathering point. Add an explicit, accurate explanation of FSKM's venue choice. |
-| Home: Amphitheatre Google Maps link opens new tab | Partial | Links use `target="_blank"` and `rel="noopener noreferrer"`, but point to a Maps search query. Verify and use the intended venue's exact Maps location. |
+| Home: overview explaining why FSKM chose Amphitheatre | Present as project rationale | Explains its role as the common point for registration, safety briefing and group photo before designated planting. Based on the assignment's activity sequence, with separately cited historical greening context from Rhythmba 2024; not an official FSKM statement. |
+| Home: Amphitheatre Google Maps link opens new tab | Present | Both buttons use `https://maps.app.goo.gl/5VaSy5Rq6kdskYmx9`, extracted from the assignment PDF's hyperlink annotations. Verified HTTP 200 and redirect to Amphitheatre,UiTM Shah Alam at 3.068107, 101.501149. Both retain new-tab and noopener/noreferrer attributes. |
 | SDG: two cards with image and description for SDG 15 and SDG 13 | Present | `sdg.jsp` contains two illustrated SVG cards explaining habitats/biodiversity and carbon/shade. |
 | SDG: four environmental benefit cards with image/icon and description | Present | `sdg.jsp` contains four icon-and-text cards covering carbon, cooling, soil erosion and biodiversity. |
 | Gallery: exactly eight images | Present | `gallery.jsp` has eight local photos in responsive grids. No additional photo banner is used. |
-| Gallery: four native Malaysian saplings and four venue/green-activity photos | Implemented with reference photos | Four young-tree/nursery photos: Meranti tembaga, Dipterocarpus at Danum Valley, Ketapang and Bakau. Four student planting photos show Oregon's 2018 Lower Umpqua event, clearly identified as such. Source plant descriptions use "seedlings"; Dipterocarpus is identified only to genus, and the mangrove identification follows Commons categorization. Native-range references and full provenance are in the Gallery credits and `docs/gallery-images.md`. Use UiTM-specific activity photos if the lecturer expects local event documentation. |
+| Gallery: four native Malaysian saplings and four venue/green-activity photos | Activity category met; plant evidence qualified | Four young-tree/nursery photos: Meranti tembaga, Dipterocarpus at Danum Valley, Ketapang and Bakau. Four student planting photos show Oregon's 2018 Lower Umpqua event, clearly identified as such. The PDF permits past student green activities without specifying UiTM or Malaysia, so the overseas location alone is not a missing requirement. Plant sources use "seedlings"; Dipterocarpus is identified only to genus, and the mangrove identification follows Commons categorization. Strict sapling-stage/species verification remains unresolved; obtain clearly identified native sapling photos or lecturer confirmation. Native-range references and provenance: `docs/gallery-images.md`. |
 | Gallery: captions under ten words | Present | All eight captions contain fewer than ten words. |
 | Activities: four illustrated event steps | Present | `activities.jsp` covers check-in/safety briefing at the Amphitheatre, soil preparation in designated areas, planting/tagging with student details, and watering/group photo on the Amphitheatre steps. |
 | Activities: bullet list of attire, water bottle and sunscreen | Present | `activities.jsp` includes an unordered list with visible bullets, illustrations and all three essentials. |
@@ -86,9 +86,20 @@ The PDF requires a Week 14 UFUTURE ZIP containing source code, SQL file and vide
 
 ## Recommended completion order
 
-1. Obtain a real venue banner, event schedule and exact Maps location; confirm the venue-choice explanation.
+1. Supply or approve the event date/time; resolve the Gallery's strict native-sapling evidence qualification. Venue photo, assignment Maps link and project rationale are now implemented.
 2. Implement registration Servlet, server validation, JDBC PreparedStatement persistence, database timestamp and real success feedback.
 3. Implement database-backed admin login, session protection, DataTables dashboard and logout.
 4. Verify complete registration/admin flows, image counts and gallery caption lengths; prepare SQL export, source ZIP and walkthrough.
 
 This is a source-and-local-browser assessment, not a lecturer's grade. No external database or separately maintained submission files were inspected.
+
+## Public-page recheck and fixes (17 December 2026)
+
+- Created baseline commit `6c1bba4` before further implementation. Remote `origin` points to `https://github.com/najmuddin-ukmShape/uitm-green.git`; no push performed.
+- Re-extracted all four PDF pages and the embedded location link, rather than relying on prior audit summaries.
+- Added a real, credited Amphitheatre photo banner, removed the venue concept illustration, added explicit venue rationale and replaced both Maps search queries with the assignment's exact link. Research evidence: `docs/venue-sources.md`.
+- Verified all five routes at 320, 390, 768, 1100, 1440 and 1920px: 30 layouts, HTTP 200, no horizontal document overflow or JavaScript exceptions. All page photos decode successfully.
+- Verified identical navigation links/footer, active-page state, unique IDs, 19 local fragment targets and five mobile menus. Nine registration-dialog flows passed (desktop on all pages, mobile on the four pages with a page registration CTA; Developer's narrow-screen header button is hidden).
+- Verified two illustrated SDG cards, four benefits, four illustrated event steps, three packing items, eight gallery photos with captions under ten words, and the developer portrait/details/contact links.
+- Desktop/mobile banner and rationale screenshots inspected. `mvn -o package` passed; Maven reports no Java tests.
+- Public pages are not unconditionally complete: event date/time are still absent, and the Gallery's botanical evidence has the qualification above. Registration/database/admin remain separate unfinished requirements.

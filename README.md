@@ -6,7 +6,7 @@
 **Event venue:** Amphitheatre, UiTM Shah Alam  
 **Submission:** Week 14, via UiTM UFUTURE (exact date to be confirmed)
 
-> **Project status (17 December 2026):** Home, SDG & Awareness, Activities & Guidelines, Gallery, and Meet the Developer are implemented as separate JSP pages with shared navigation, footer and registration preview. Gallery contains eight locally stored, credited photographs. Registration does not yet save data. The real Amphitheatre banner, confirmed event schedule, database, authentication and admin dashboard remain pending. See [implementation notes](docs/landing-page.md) and [requirements audit](docs/requirements-audit.md).
+> **Project status (17 December 2026):** Five public JSP pages share navigation, footer and registration preview. Home includes a real, credited Amphitheatre banner, the assignment's exact Maps link and venue rationale. Gallery contains eight credited reference photographs; strict native-sapling identification/stage remains qualified. Event date/time, registration persistence, database, authentication and admin dashboard remain pending. See [implementation notes](docs/landing-page.md), [venue sources](docs/venue-sources.md) and [requirements audit](docs/requirements-audit.md).
 
 ## 1. Project overview
 

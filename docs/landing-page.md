@@ -7,7 +7,7 @@ The assignment PDF was read before implementation. This milestone replaces the s
 - Edge-to-edge layout without an outer green frame, large headline, locally stored forest-island concept artwork and three purpose cards.
 - Shared page navigation, mobile menu, skip link, reduced-motion support and footer across Home, SDG & Awareness, Gallery, Activities & Guidelines, and Meet the Developer.
 - Staggered hero entrances, gentle floating-island motion, scroll reveals and animated button arrows. Reduced-motion preferences disable animations. Ambient motion pauses when the hero is offscreen, the tab is hidden or the registration dialog is open. The visible motion control was removed at the user's request.
-- Programme overview, organizer, venue and Google Maps search link opening in a new tab on Home. Home keeps only a concise event preview; SDG goals, event steps and the bring-along list live on their dedicated pages.
+- Programme overview, organizer, venue rationale and the assignment-supplied Google Maps location opening in a new tab on Home. A full-width Amphitheatre photograph from UiTM NewsHub is labelled Rhythmba 2024 and credited to its source. Home keeps only a concise event preview; SDG goals, event steps and the bring-along list live on their dedicated pages.
 - Native registration dialog with six required fields, student-email validation, Clear action and explicit preview feedback. No form data is transmitted or stored.
 - Event date and time marked as to be announced.
 - Illustrated packing checklist for outdoor attire/closed-toe shoes, a refillable water bottle and sunscreen, with visible bullets and a stacked mobile layout.
@@ -21,7 +21,7 @@ The assignment PDF was read before implementation. This milestone replaces the s
 
 See `docs/requirements-audit.md` for the detailed requirement-by-requirement assessment against the assignment PDF.
 
-All five public pages now exist. Add the JDBC registration Servlet, database and protected administrator portal. Add a verified real Amphitheatre banner photograph, the organizer-confirmed venue rationale, exact Maps location and event date/time. The generated landscape is decorative concept artwork and does not satisfy the real-venue photograph requirement. Gallery uses credited reference photographs rather than claiming to document a UiTM event.
+All five public pages now exist. Add the JDBC registration Servlet, database and protected administrator portal. Supply or approve the event date/time. The real venue banner, assignment Maps link and brief-based venue rationale are implemented; evidence is in `docs/venue-sources.md`. The generated landscape remains decorative concept artwork. Gallery's student-activity references meet the permitted category, but strict native-sapling stage/species verification remains qualified in `docs/requirements-audit.md`.
 
 ## Files and preview
 
@@ -32,6 +32,7 @@ All five public pages now exist. Add the JDBC registration Servlet, database and
 - Generated artwork: `src/main/webapp/assets/images/green-campus-island.png`
 - Favicon: `src/main/webapp/assets/images/leaf.svg`
 - Gallery photos: `src/main/webapp/assets/images/gallery/`; provenance: `docs/gallery-images.md`
+- Venue banner: `src/main/webapp/assets/images/amphitheatre-rhythmba-2024.jpeg`; provenance: `docs/venue-sources.md`
 
 Build with `mvn package`. The resulting `target/uitm-green-campus.war` can be deployed using the existing README instructions. The current development preview runs at `http://localhost:8080/uitm-green-campus/` using an isolated Tomcat base under `target/dev-tomcat`; it reads the JSP and assets directly from `src/main/webapp`. This temporary development instance does not update the older WAR in the shared Tomcat installation. Do not run `mvn clean` while this preview is running because its Tomcat base is inside `target`.
 

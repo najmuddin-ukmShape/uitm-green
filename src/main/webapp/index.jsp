@@ -9,7 +9,7 @@
     <meta name="description" content="Small actions, a greener campus. Discover the UiTM Green Campus Initiative and its tree planting volunteer programme at UiTM Shah Alam.">
     <title>UiTM Green Campus | Small actions. A greener campus.</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=18">
+    <link rel="stylesheet" href="assets/css/landing.css?v=19">
     <script src="assets/js/landing.js?v=6" defer></script>
 </head>
 <body>
@@ -41,6 +41,10 @@
             <div class="organizer-name"><span>AN INITIATIVE BY</span><strong>Faculty of Computer and Mathematical Sciences <span class="faculty-short">(FSKM)</span></strong></div>
             <span class="organizer-campus"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> UiTM Shah Alam</span>
         </div>
+        <figure class="venue-banner" aria-labelledby="venue-photo-caption">
+            <img src="assets/images/amphitheatre-rhythmba-2024.jpeg" alt="Participants gathered in front of the Amphitheatre's stepped seating at UiTM Shah Alam during Rhythmba 2024" width="1131" height="848" loading="lazy" decoding="async">
+            <figcaption id="venue-photo-caption"><span>Amphitheatre, UiTM Shah Alam &middot; Rhythmba 2024</span><a href="https://news.uitm.edu.my/2024/01/suara-alam-dan-kreativiti-pelajar-festival-rhythmba-2024/">Photo: UiTM NewsHub</a></figcaption>
+        </figure>
         <section class="initiative section-pad" id="initiative" aria-labelledby="initiative-title">
             <div class="initiative-inner">
                 <div class="initiative-intro">
@@ -55,45 +59,15 @@
                     <a class="text-link initiative-link" href="activities.jsp">See what the day looks like <span aria-hidden="true">↗</span></a>
                 </div>
                 <article class="venue-panel" aria-labelledby="venue-title">
-                    <figure class="venue-visual">
-                        <svg viewBox="0 0 600 270" fill="none" aria-hidden="true">
-                            <defs><linearGradient id="venue-sky" x1="300" y1="0" x2="300" y2="270" gradientUnits="userSpaceOnUse"><stop stop-color="#e5edd6"/><stop offset="1" stop-color="#f4f7eb"/></linearGradient></defs>
-                            <path fill="url(#venue-sky)" d="M0 0h600v270H0z"/>
-                            <circle cx="465" cy="59" r="28" fill="#f9fae9"/>
-                            <path d="M0 160c85-36 135-31 216-7s158-48 242-28 105 19 142 5v140H0Z" fill="#dce7cc"/>
-                            <path d="M0 206c98-53 161-15 238-25s161-42 362 18v71H0Z" fill="#eaf0de"/>
-                            <ellipse cx="302" cy="217" rx="221" ry="34" fill="#cad9b5" opacity=".55"/>
-                            <g stroke="#81976b" stroke-width="1.2">
-                                <path d="M131 171v17c0 38 76 69 169 69s169-31 169-69v-17" fill="#b8cba1"/>
-                                <ellipse cx="300" cy="171" rx="169" ry="67" fill="#e6edd8"/>
-                                <ellipse cx="300" cy="174" rx="143" ry="54" fill="#c8d8b5"/>
-                                <ellipse cx="300" cy="169" rx="143" ry="54" fill="#e9efde"/>
-                                <ellipse cx="300" cy="174" rx="116" ry="41" fill="#c8d8b5"/>
-                                <ellipse cx="300" cy="169" rx="116" ry="41" fill="#edf2e3"/>
-                                <ellipse cx="300" cy="173" rx="89" ry="28" fill="#cadab9"/>
-                                <ellipse cx="300" cy="170" rx="89" ry="28" fill="#f5f7ed"/>
-                                <path d="m279 198-15 57m57-57 15 57M144 150l77 13m235-13-77 13M227 111l35 34m111-34-35 34"/>
-                            </g>
-                            <path d="m284 200-13 70h58l-13-70" fill="#f4f6e9"/>
-                            <path d="M282 212h36m-39 13h42m-45 14h48m-50 14h52" stroke="#a5b78f" stroke-width="1.2"/>
-                            <g stroke="#668356" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M91 180v-55m0 27-19-19m19 8 18-18"/>
-                                <path d="M90 67c-21 0-26 17-24 28-23 15-13 43 11 43 12 12 33 7 39-6 24-5 27-31 7-43 0-16-15-26-33-22Z" fill="#b5cba0"/>
-                                <path d="M90 137v-35m0 19-14-13m14 7 13-14"/>
-                                <path d="M508 197v-43m0 17-13-13"/>
-                                <path d="M509 105c-17-2-27 12-24 24-18 10-14 31 5 34 10 10 30 8 37-6 17-5 21-24 4-34-1-10-9-17-22-18Z" fill="#c2d4b0"/>
-                                <path d="M508 163v-32m0 15 13-12"/>
-                            </g>
-                            <g stroke="#96ae7c" stroke-width="1.3" stroke-linecap="round"><path d="m54 203-2-7m6 7 4-5m470 23 2-8m3 9 5-5M110 228l3-7m4 8 5-4"/></g>
-                        </svg>
-                        <figcaption>CONCEPT ILLUSTRATION · VENUE PHOTO TO FOLLOW</figcaption>
-                    </figure>
                     <div class="venue-content">
                         <span class="venue-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> OUR CAMPUS MEETING PLACE</span>
                         <h3 id="venue-title">The Amphitheatre</h3>
                         <p class="venue-address">UiTM Shah Alam, Selangor</p>
-                        <p>A shared starting point for our safety briefing, planting teams and group photo. A place to connect campus life with hands-on care for nature.</p>
-                        <a class="venue-map" href="https://www.google.com/maps/search/?api=1&amp;query=Amphitheatre%20UiTM%20Shah%20Alam" target="_blank" rel="noopener noreferrer">Find on Google Maps <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+                        <h4>Why this venue?</h4>
+                        <p>For this FSKM programme, the Amphitheatre provides one meeting point for registration, the safety briefing and the closing group photo. Volunteers can gather on its steps before heading to designated planting areas.</p>
+                        <p>Its connection to campus greening is already established: UiTM reports that Rhythmba 2024 brought tree planting and environmental awareness to this venue.</p>
+                        <a class="text-link" href="https://news.uitm.edu.my/2024/01/suara-alam-dan-kreativiti-pelajar-festival-rhythmba-2024/">Read UiTM's event report <span aria-hidden="true">↗</span></a>
+                        <a class="venue-map" href="https://maps.app.goo.gl/5VaSy5Rq6kdskYmx9" target="_blank" rel="noopener noreferrer">Find on Google Maps <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
                     </div>
                 </article>
             </div>
@@ -120,7 +94,7 @@
                 <div class="home-event-location">
                     <span class="home-event-location-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                     <div><span class="home-event-location-label">MEET US HERE</span><p>Amphitheatre<small>UiTM Shah Alam</small></p></div>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Amphitheatre%20UiTM%20Shah%20Alam" target="_blank" rel="noopener noreferrer" aria-label="Find Amphitheatre, UiTM Shah Alam on Google Maps (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+                    <a href="https://maps.app.goo.gl/5VaSy5Rq6kdskYmx9" target="_blank" rel="noopener noreferrer" aria-label="Find Amphitheatre, UiTM Shah Alam on Google Maps (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
                 </div>
             </article>
         </section>
