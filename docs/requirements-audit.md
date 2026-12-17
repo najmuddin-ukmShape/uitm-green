@@ -6,7 +6,7 @@ Source: `CSC584 INDIVIDUAL ASSIGNMENT SEP 2026-FEB 2027.docx.pdf`, Detailed Requ
 
 ## Verdict
 
-**Core public and backend flows implemented; submission not complete.** Five public JSP pages share navigation, footer and database-backed registration. Servlet/JDBC persistence, server validation, bcrypt login, protected DataTables dashboard and logout pass live MySQL/Tomcat tests. Gallery identification and real-photo hero placement notes below remain; video walkthrough and submission ZIP are pending.
+**Core public and backend flows implemented; submission not complete.** Five public JSP pages share navigation, footer and database-backed registration. Servlet/JDBC persistence, server validation, bcrypt login, protected DataTables dashboard and logout pass live MySQL/Tomcat tests. Gallery species identification is now supported for all four displayed plant photos; seedling/sapling interpretation and real-photo hero placement notes below remain. Video walkthrough and submission ZIP are pending.
 
 ## Evidence inspected
 
@@ -32,7 +32,7 @@ Source: `CSC584 INDIVIDUAL ASSIGNMENT SEP 2026-FEB 2027.docx.pdf`, Detailed Requ
 | SDG: two cards with image and description for SDG 15 and SDG 13 | Present | `sdg.jsp` contains two illustrated SVG cards explaining habitats/biodiversity and carbon/shade. |
 | SDG: four environmental benefit cards with image/icon and description | Present | `sdg.jsp` contains four icon-and-text cards covering carbon, cooling, soil erosion and biodiversity. |
 | Gallery: exactly eight images | Present | `gallery.jsp` has eight local photos in responsive grids. No additional photo banner is used. |
-| Gallery: four native Malaysian saplings and four venue/green-activity photos | Original selection restored; identification limits documented | User prefers the original Meranti, Danum Valley, Ketapang and Bakau nursery photos. Sources describe seedlings; that wording alone does not establish non-compliance. Meranti and Ketapang have species/native-range references; Danum Valley identifies only a genus, and mangrove species relies on Commons categorization. Four student planting photos show Oregon's 2018 Lower Umpqua event, clearly identified as such. Provenance and licences: `docs/gallery-images.md`. |
+| Gallery: four native Malaysian saplings and four venue/green-activity photos | Species/native evidence present; growth-stage interpretation remains | Meranti and Ketapang retained; Danum Valley and Bakau replaced with explicitly documented Kerdas and Mengkundor saplings. All four have species identification and Malaysian native-range references. Meranti/Ketapang sources describe seedlings, leaving strict sapling-stage interpretation unresolved. Four student planting photos show Oregon's 2018 Lower Umpqua event, clearly identified as such. Provenance and licences: `docs/gallery-images.md`. |
 | Gallery: captions under ten words | Present | All eight captions contain fewer than ten words. |
 | Activities: four illustrated event steps | Present | `activities.jsp` covers check-in/safety briefing at the Amphitheatre, soil preparation in designated areas, planting/tagging with student details, and watering/group photo on the Amphitheatre steps. |
 | Activities: bullet list of attire, water bottle and sunscreen | Present | `activities.jsp` includes an unordered list with visible bullets, illustrations and all three essentials. |
@@ -86,7 +86,7 @@ The PDF requires a Week 14 UFUTURE ZIP containing source code, SQL file and vide
 
 ## Recommended completion order
 
-1. Resolve the rubric's real-photo hero placement interpretation and remaining Gallery identification evidence. Demo date/time is implemented; confirm organiser details before a real event launch.
+1. Resolve the rubric's real-photo hero placement and Gallery seedling/sapling interpretation. Demo date/time is implemented; confirm organiser details before a real event launch.
 2. Confirm event details if replacing the labelled demo schedule for a real programme.
 3. Prepare the video walkthrough demonstrating the implemented registration/admin flows.
 4. Package source, SQL and walkthrough; exclude local credentials and real volunteer records.
@@ -117,3 +117,9 @@ This is a source-and-local-browser assessment, not a lecturer's grade. No extern
 - Dashboard widths 320, 390, 768 and 1440px pass without document overflow or JavaScript exceptions; desktop/mobile screenshots inspected. Two existing contact-validation regression tests pass.
 - Synthetic records are removed after verification. Development admin credentials are generated locally and stored in ignored `tmp/admin-credentials.json`, not source control. Runtime setup: `database/README.md`; contract: `docs/http-contract.md`.
 - An isolated Tomcat instance with an unreachable database returned safe HTTP 503 responses for registration and login, without SQL/connection details. The normal MySQL service was not stopped. All six public/login routes also passed 12 mobile/desktop layout checks.
+
+## Gallery identification update (17 December 2026)
+
+- Replaced Danum Valley and Bakau with documented Kerdas and Mengkundor saplings; retained Meranti, Ketapang and the four student-activity photographs. Updated alt text, captions, intrinsic dimensions, credits and native-range references.
+- Chrome checks passed at 320, 390, 768 and 1440px: eight decoded images, eight working full-frame links, captions under ten words, matching image dimensions, expandable credits and no horizontal overflow or JavaScript errors. Desktop/mobile screenshots visually inspected.
+- `mvn -o -DskipTests package` passed. Java tests were not rerun for this content-only change. Meranti/Ketapang growth-stage terminology remains an interpretation point.

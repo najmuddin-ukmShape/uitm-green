@@ -6,10 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fafcf8">
-    <meta name="description" content="Eight moments of growth: native Malaysian tree seedlings and past student tree planting activities, with photo credits.">
+    <meta name="description" content="Eight moments of growth: young trees native to Malaysia and past student tree planting activities, with photo credits.">
     <title>Gallery | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=23">
+    <link rel="stylesheet" href="assets/css/landing.css?v=25">
     <link rel="stylesheet" href="assets/css/pages.css?v=4">
     <script src="assets/js/landing.js?v=9" defer></script>
 </head>
@@ -38,16 +38,16 @@
                     <figcaption><span class="photo-number" aria-hidden="true">01</span>Meranti tembaga, ready to grow.</figcaption>
                 </figure>
                 <figure class="gallery-card">
-                    <a class="gallery-photo" href="assets/images/gallery/dipterocarpus-seedlings.jpg" aria-label="View full photograph: Danum Valley nursery"><img src="assets/images/gallery/dipterocarpus-seedlings.jpg" alt="Rows of Dipterocarpus seedlings at Danum Valley Field Centre, Sabah" width="960" height="720" decoding="async" loading="lazy"></a>
-                    <figcaption><span class="photo-number" aria-hidden="true">02</span>New roots in Danum Valley.</figcaption>
+                    <a class="gallery-photo" href="assets/images/gallery/kerdas-sapling.jpg" aria-label="View full photograph: Kerdas sapling"><img src="assets/images/gallery/kerdas-sapling.jpg" alt="Young Archidendron bubalinum sapling with broad leaves and a slender trunk" width="960" height="1280" decoding="async" loading="lazy"></a>
+                    <figcaption><span class="photo-number" aria-hidden="true">02</span>Kerdas sapling, taking root.</figcaption>
                 </figure>
                 <figure class="gallery-card">
                     <a class="gallery-photo" href="assets/images/gallery/ketapang-seedlings.jpg" aria-label="View full photograph: Ketapang seedlings"><img src="assets/images/gallery/ketapang-seedlings.jpg" alt="A cluster of young Terminalia catappa trees with broad green leaves" width="960" height="720" decoding="async" loading="lazy"></a>
                     <figcaption><span class="photo-number" aria-hidden="true">03</span>Ketapang's first green leaves.</figcaption>
                 </figure>
                 <figure class="gallery-card">
-                    <a class="gallery-photo" href="assets/images/gallery/mangrove-nursery.jpg" aria-label="View full photograph: Mangrove nursery"><img src="assets/images/gallery/mangrove-nursery.jpg" alt="Young mangroves with slender stems growing in black nursery bags" width="960" height="1280" decoding="async" loading="lazy"></a>
-                    <figcaption><span class="photo-number" aria-hidden="true">04</span>Bakau seedlings, growing together.</figcaption>
+                    <a class="gallery-photo" href="assets/images/gallery/tetrameles-nudiflora-sapling.jpg" aria-label="View full photograph: Mengkundor sapling"><img src="assets/images/gallery/tetrameles-nudiflora-sapling.jpg" alt="Tetrameles nudiflora sapling with large leaves growing in a nursery bag" width="960" height="1280" decoding="async" loading="lazy"></a>
+                    <figcaption><span class="photo-number" aria-hidden="true">04</span>Mengkundor sapling, reaching for light.</figcaption>
                 </figure>
             </div>
         </section>
@@ -78,16 +78,16 @@
             <p>Reference photographs of native Malaysian trees and a past student green activity. Photos 05&ndash;08 show the Lower Umpqua Tree Plant in Oregon, not a UiTM event. Species shown are educational examples; planting choices depend on the site.</p>
             <ol>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Shorea_leprosula_seedlings_in_nursery.jpg">Meranti tembaga nursery</a> &mdash; Ishak yassir. Samboja, Indonesia. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
-                <li><a href="https://commons.wikimedia.org/wiki/File:Dipterocarpus_seedlings.jpg">Dipterocarpus seedlings</a> &mdash; Rob and Stephanie Levy. Danum Valley, Sabah, Malaysia. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Sapling_bubalinum.jpg">Kerdas sapling</a> (<i>Archidendron bubalinum</i>) &mdash; Monarchatto. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Starr-040423-0318-Terminalia_catappa-seedlings-Kipahulu_HNP-Maui_(39456317240).jpg">Ketapang seedlings</a> &mdash; Forest &amp; Kim Starr. Maui, Hawaii. <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</li>
-                <li><a href="https://commons.wikimedia.org/wiki/File:Pembibitan_Mangrove.jpg">Mangrove nursery</a> &mdash; Diana Wahyuni. Categorized as <i>Rhizophora apiculata</i> by Wikimedia Commons. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:AD_Tetrameles_nudiflora_Sapling_(1).jpg">Mengkundor sapling</a> (<i>Tetrameles nudiflora</i>) &mdash; Aparajita Datta. Seijosa, India. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(39451283050).jpg">Finding planting spots</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(39451277920).jpg">Student planting team</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(41216926392).jpg">Firming the soil</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(40546401244).jpg">Planting together</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
             </ol>
             <p>Images are resized and compressed for this site, with crops applied in the grid. Photo derivatives retain their listed licences. Select a photo to view its full frame.</p>
-            <p>Native-range references: <a href="https://powo.science.kew.org/taxon/77298395-1">Meranti tembaga</a>, <a href="https://www.mybis.gov.my/art/785">Ketapang</a>, <a href="https://powo.science.kew.org/taxon/719801-1">Bakau minyak</a>. The Danum Valley nursery source identifies its plants to the genus <i>Dipterocarpus</i>.</p>
+            <p>Native-range references: <a href="https://powo.science.kew.org/taxon/77298395-1">Meranti tembaga</a>, <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:475039-1">Kerdas</a>, <a href="https://www.mybis.gov.my/art/785">Ketapang</a>, <a href="https://www.mybis.gov.my/pb/4">Mengkundor</a>. Native range describes the species, not where each photograph was taken.</p>
         </details>
         <aside class="page-next"><div><p class="eyebrow">YOUR TURN TO GROW</p><h2>Be part of the next chapter.</h2></div><div class="page-next-actions"><a class="text-link" href="<%= request.getContextPath() %>/activities">Plan your planting day <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
     </main>

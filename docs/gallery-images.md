@@ -1,10 +1,10 @@
 # Gallery image provenance
 
-The eight photographs displayed by Gallery are local copies of Wikimedia Commons photographs in `src/main/webapp/assets/images/gallery/`, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives. At the user's request, the original Meranti, Danum Valley, Ketapang and Bakau photos and short captions are restored. Four alternative sapling assets remain unused; their attribution is retained below.
+The eight photographs displayed by Gallery are local copies of Wikimedia Commons photographs in `src/main/webapp/assets/images/gallery/`, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives. The current plant selection is Meranti tembaga (01), Kerdas (02), Ketapang (03) and Mengkundor (04). Kerdas and Mengkundor replace the less precisely identified Danum Valley and Bakau photographs. Java plum and Rhu remain unused alternatives.
 
 The assignment permits four Amphitheatre **or past student green-activity** photos. The activity group uses a documented student planting event in Oregon, USA (2018), explicitly labelled on the page. These are reference images, not photographs of UiTM students or this planned programme.
 
-## Alternative sapling research (not displayed)
+## Documented saplings: Kerdas and Mengkundor displayed
 
 Updated and source-checked: 17 December 2026. Each replacement has a source description explicitly using **sapling**, a species-level identification (including the common name jamun for *Syzygium cumini*), and separate botanical evidence of Malaysian native range. Meranti and Cengal are examples in the assignment, not mandated species.
 
@@ -28,7 +28,7 @@ Kew evidence was available through indexed search results; direct automated fetc
 
 The Wikimedia thumbnails retain the full source frames: Kerdas 960 x 1280, Java plum 960 x 720, Mengkundor 960 x 1280, Rhu 960 x 1325. No synthetic imagery, species substitution within a photograph, or botanical retouching was used. Only Wikimedia thumbnail resizing/compression and display-time CSS cropping apply. CC BY-SA derivatives remain under their source licences.
 
-## Current native-tree references: photos 01-04
+## Original nursery-photo references
 
 | Local file | Subject and source location | Photographer | Licence | Original source |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ The Wikimedia thumbnails retain the full source frames: Kerdas 960 x 1280, Java 
 | `ketapang-seedlings.jpg` | Ketapang, *Terminalia catappa*, young plants photographed at Kipahulu, Maui | Forest & Kim Starr | [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) | [Commons](https://commons.wikimedia.org/wiki/File:Starr-040423-0318-Terminalia_catappa-seedlings-Kipahulu_HNP-Maui_(39456317240).jpg) |
 | `mangrove-nursery.jpg` | Mangrove nursery, categorized under *Rhizophora apiculata* on Commons; source description does not identify a location or independently state the species | Diana Wahyuni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Pembibitan_Mangrove.jpg) |
 
-These original photos are displayed again at the user's request. Their descriptions use seedlings; that terminology alone does not establish assignment non-compliance. Identification limits remain: the Danum Valley photo specifies only a genus, and the mangrove species relies on category metadata. Meranti and Ketapang have species-level identification and native-range references.
+Meranti (01) and Ketapang (03) remain displayed, with species-level identification and native-range references. Their sources describe seedlings, so strict sapling-stage interpretation remains unresolved; that terminology alone does not establish assignment non-compliance. Danum Valley and Bakau are no longer displayed: the former identifies only a genus and the latter relies on category metadata for species identification. Their assets and attribution are retained for provenance.
 
 Native distribution references:
 
