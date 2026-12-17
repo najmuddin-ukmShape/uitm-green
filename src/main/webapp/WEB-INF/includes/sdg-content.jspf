@@ -1,0 +1,42 @@
+<%@ page pageEncoding="UTF-8" %>
+        <section class="sdg-section section-pad" aria-labelledby="sdg-title">
+            <div class="sdg-inner">
+                <div class="section-heading sdg-heading">
+                    <h2 id="sdg-title">Two goals. <em>One greener campus.</em></h2>
+                </div>
+                <div class="sdg-grid">
+                    <article class="sdg-detail sdg-land" id="life-on-land" aria-labelledby="land-title">
+                        <div class="sdg-label"><span>SUSTAINABLE DEVELOPMENT GOAL</span><span>LIFE ON LAND</span></div>
+                        <div class="sdg-visual">
+                            <span class="sdg-number"><span class="sr-only">Goal </span>15</span>
+                            <svg class="sdg-illustration" viewBox="0 0 200 140" fill="none" aria-hidden="true">
+                                <circle cx="108" cy="64" r="57" stroke="currentColor" opacity=".2"/>
+                                <path d="M107 126V48m0 43C75 90 56 73 53 43c34 0 54 18 54 48Zm0-20c0-30 20-48 51-49-1 32-19 49-51 49Zm0 39c25 0 42-13 47-37-27-1-44 12-47 37Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                                <path d="m69 57 38 34m35-54-35 34m32 16-32 23M44 127h126" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="sdg-copy"><h3 id="land-title">More room for life.</h3><p>Native trees restore campus habitats, giving local plants, birds and insects a place to thrive.</p></div>
+                        <div class="sdg-footnote"><span>ROOTED IN BIODIVERSITY</span><span aria-hidden="true">01 / 02</span></div>
+                    </article>
+                    <article class="sdg-detail sdg-climate" id="climate-action" aria-labelledby="climate-title">
+                        <div class="sdg-label"><span>SUSTAINABLE DEVELOPMENT GOAL</span><span>CLIMATE ACTION</span></div>
+                        <div class="sdg-visual">
+                            <span class="sdg-number"><span class="sr-only">Goal </span>13</span>
+                            <svg class="sdg-illustration" viewBox="0 0 200 140" fill="none" aria-hidden="true">
+                                <circle cx="106" cy="64" r="56" stroke="currentColor" opacity=".2"/>
+                                <path d="M71 83a35 35 0 1 1 70 0" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M106 28V16m-39 27-9-9m87 9 9-9M56 76H44m112 0h12M34 95c25-13 48-13 73 0s48 13 73 0M34 110c25-13 48-13 73 0s48 13 73 0M34 125c25-13 48-13 73 0s48 13 73 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="sdg-copy"><h3 id="climate-title">A little shade. Lasting change.</h3><p>Growing trees absorb carbon and cool our shared spaces, making everyday campus life more comfortable.</p></div>
+                        <div class="sdg-footnote"><span>GROWING CLIMATE RESILIENCE</span><span aria-hidden="true">02 / 02</span></div>
+                    </article>
+                </div>
+                <div class="benefits" aria-label="Environmental benefits">
+                    <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M24 7C13 6 6 11 8 19s15 8 17-1c1-4 0-8-1-11ZM7 27l12-14m-8 10 1-7m-1 7 7-1"/></svg><h3>Less carbon.</h3><p>Growing trees capture and store carbon from the air.</p></article>
+                    <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2M7 25l2-2M23 9l2-2"/></svg><h3>A cooler campus.</h3><p>Leafy canopies bring shade to the spaces we share.</p></article>
+                    <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11c4-4 8-4 12 0s8 4 12 0M4 18c4-4 8-4 12 0s8 4 12 0M4 25c4-4 8-4 12 0s8 4 12 0"/></svg><h3>Stronger roots.</h3><p>Root networks hold soil in place and help prevent erosion.</p></article>
+                    <article class="benefit"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V14m0 6C7 20 4 15 5 8c8 0 12 5 11 12Zm0-5c0-7 4-11 11-11 1 8-3 12-11 11Z"/></svg><h3>More life.</h3><p>Native habitats welcome birds, insects and local wildlife.</p></article>
+                </div>
+            </div>
+        </section>

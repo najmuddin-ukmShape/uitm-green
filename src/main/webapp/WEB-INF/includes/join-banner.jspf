@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %>
+        <section class="join-banner" aria-labelledby="join-title">
+            <div class="join-copy"><p class="eyebrow">YOUR NEXT SMALL ACTION</p><h2 id="join-title">Put down roots.<br><em>Leave something living.</em></h2><p>You bring the enthusiasm. We grow from there.</p></div>
+            <div class="join-action"><p>A greener campus<br>starts with people like you.</p><button class="button button-primary" type="button" data-register>Register as Volunteer <span aria-hidden="true">↗</span></button><span class="join-note">Open to UiTM students</span></div>
+            <svg class="join-botanical" viewBox="0 0 440 440" fill="none" aria-hidden="true"><circle cx="242" cy="215" r="165"/><circle cx="242" cy="215" r="145"/><path d="M242 300V135m0 92c-78 0-114-43-113-107 77 0 116 43 113 107Zm0-55c0-64 42-104 111-103 0 68-41 105-111 103Zm0 99c51 0 81-28 85-73-50-2-82 27-85 73Zm0 29-52 65m52-65 45 68m-45-68v92m-28-57-47 8m101-4 47 6m-73 13-23 26m23-14 23 27"/></svg>
+        </section>

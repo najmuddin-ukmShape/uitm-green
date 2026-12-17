@@ -1,0 +1,620 @@
+/* Interior pages share the landing page's content edges and visual language. */
+.inner-page .site-header {
+    position:relative;
+}
+
+.page-intro {
+    padding:48px var(--content-gutter) 64px;
+    background:radial-gradient(ellipse at 85% 45%,#e5edd8 0,transparent 55%),linear-gradient(180deg,var(--paper),#f0f4e9);
+    border-bottom:1px solid var(--line);
+}
+
+.page-intro-inner {
+    display:grid;
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+    align-items:center;
+    gap:64px;
+}
+
+.breadcrumb {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:38px;
+}
+
+.breadcrumb a:hover {
+    color:var(--green);
+    text-decoration:underline;
+}
+
+.page-intro h1 {
+    font-size:clamp(42px,4.8vw,70px);
+    line-height:1.1;
+    letter-spacing:-3px;
+    margin:0 0 24px;
+}
+
+.page-intro h1 em {
+    font-style:normal;
+    color:#60834e;
+}
+
+.page-intro-copy>p:not(.eyebrow) {
+    max-width:490px;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.85;
+    margin-bottom:25px;
+}
+
+.page-intro-links {
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+}
+
+.page-emblem {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    color:#59784b;
+    padding:24px 0;
+}
+
+.awareness-page .page-intro {
+    position:relative;
+    overflow:hidden;
+    padding-top:44px;
+    padding-bottom:70px;
+    background:radial-gradient(circle at 78% 46%,#dbe9ca 0,transparent 22%),radial-gradient(ellipse at 95% 0,#eef4e4 0,transparent 48%),linear-gradient(180deg,var(--paper),#eff4e9);
+}
+
+.awareness-page .page-intro:after {
+    content:'';
+    position:absolute;
+    width:420px;
+    height:420px;
+    right:-160px;
+    bottom:-245px;
+    border:1px solid #c7d7b9;
+    border-radius:50%;
+    opacity:.45;
+}
+
+.awareness-page .page-intro-inner {
+    position:relative;
+    z-index:1;
+    grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);
+    gap:clamp(40px,8vw,130px);
+}
+
+.awareness-page .page-intro-copy {
+    padding-bottom:12px;
+}
+
+.awareness-page .page-intro h1 {
+    max-width:650px;
+    font-size:clamp(48px,6.2vw,88px);
+    line-height:1.02;
+    letter-spacing:-4.5px;
+    margin-bottom:28px;
+}
+
+.awareness-page .page-intro-copy>p:not(.eyebrow) {
+    max-width:530px;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:24px;
+}
+
+.awareness-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:28px;
+}
+
+.awareness-tags span {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 11px;
+    border:1px solid #cedcc3;
+    border-radius:999px;
+    color:#526b4d;
+    background:#f7faf2a8;
+    font-size:10px;
+    font-weight:500;
+}
+
+.awareness-tags i {
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#739454;
+}
+
+.awareness-link {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding-bottom:7px;
+    border-bottom:1px solid #aac098;
+}
+
+.awareness-link span {
+    display:grid;
+    place-items:center;
+    width:24px;
+    height:24px;
+    border:1px solid #b6c9a8;
+    border-radius:50%;
+    transition:transform .2s,background .2s;
+}
+
+.awareness-link:hover span {
+    background:#e1ecd6;
+    transform:translateY(3px);
+}
+
+.awareness-page .page-emblem {
+    align-items:stretch;
+    text-align:left;
+    padding:0;
+}
+
+.awareness-page .emblem-label {
+    padding-left:7px;
+}
+
+.emblem-stage {
+    position:relative;
+    display:grid;
+    place-items:center;
+    min-height:310px;
+    margin-top:6px;
+}
+
+.awareness-page .page-emblem svg {
+    width:100%;
+    max-width:360px;
+    margin:0;
+    color:#66845a;
+    stroke-width:1.1;
+}
+
+.goal-badge {
+    position:absolute;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:92px;
+    padding:12px 14px;
+    border:1px solid #c7d7ba;
+    border-radius:13px;
+    background:#fbfdf8e8;
+    box-shadow:0 10px 25px #31562b12;
+    color:var(--forest);
+}
+
+.goal-badge strong {
+    font-family:var(--heading);
+    font-size:28px;
+    line-height:1;
+    letter-spacing:-1px;
+}
+
+.goal-badge small {
+    color:#63785b;
+    font-size:7px;
+    letter-spacing:1px;
+    line-height:1.4;
+}
+
+.goal-badge-land {
+    top:36px;
+    left:0;
+}
+
+.goal-badge-climate {
+    right:0;
+    bottom:34px;
+}
+
+.goal-badge-climate strong {
+    color:#6b914d;
+}
+
+.awareness-page .emblem-caption {
+    align-self:center;
+    font-size:30px;
+    letter-spacing:-1.5px;
+}
+
+.emblem-caption i {
+    font-style:normal;
+    color:#75955d;
+}
+
+.emblem-note {
+    align-self:center;
+    margin-top:7px;
+    color:#687864;
+    font-size:11px;
+    line-height:1.6;
+    text-align:center;
+}
+
+.emblem-label {
+    font-size:9px;
+    letter-spacing:1.5px;
+}
+
+.page-emblem svg {
+    width:100%;
+    max-width:330px;
+    margin:20px 0;
+    stroke:currentColor;
+    stroke-width:1;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+}
+
+.page-emblem svg circle,.page-emblem svg ellipse {
+    opacity:.3;
+}
+
+.emblem-caption {
+    font-family:var(--heading);
+    font-size:20px;
+    letter-spacing:-.5px;
+}
+
+.page-next {
+    width:88%;
+    max-width:1320px;
+    margin:0 auto;
+    padding:44px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    border-top:1px solid var(--line);
+}
+
+.page-next .eyebrow {
+    margin-bottom:10px;
+}
+
+.page-next h2 {
+    font-size:28px;
+    letter-spacing:-1px;
+    margin:0;
+}
+
+.page-next-actions {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:18px 24px;
+    flex-shrink:0;
+}
+
+.guide-heading h2 {
+    margin-bottom:0;
+}
+
+.guide-heading {
+    gap:24px;
+}
+
+.gallery-page .page-intro {
+    padding-bottom:52px;
+}
+
+.gallery-page .page-intro-inner {
+    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+}
+
+.gallery-index {
+    border-left:1px solid #ccd9bd;
+    padding-left:36px;
+    color:var(--muted);
+}
+
+.gallery-index strong {
+    display:block;
+    font-family:var(--heading);
+    font-weight:500;
+    font-size:80px;
+    line-height:1.1;
+    letter-spacing:-5px;
+    color:var(--forest);
+}
+
+.gallery-index p {
+    font-size:13px;
+    margin:12px 0 0;
+}
+
+.gallery-collection,.photo-credits {
+    width:88%;
+    max-width:1320px;
+    margin:0 auto;
+}
+
+.gallery-collection {
+    padding:52px 0 8px;
+}
+
+.gallery-heading {
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:22px;
+}
+
+.gallery-heading h2 {
+    font-size:28px;
+    letter-spacing:-1px;
+    margin:0;
+}
+
+.gallery-heading>span {
+    font-size:11px;
+    color:var(--muted);
+    white-space:nowrap;
+}
+
+.gallery-context {
+    margin:-10px 0 24px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.gallery-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:22px;
+}
+
+.gallery-card {
+    margin:0;
+    min-width:0;
+}
+
+.gallery-photo {
+    display:block;
+    overflow:hidden;
+    border-radius:16px;
+    background:#e4eadb;
+}
+
+.gallery-photo img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:4/5;
+    object-fit:cover;
+    transition:transform .5s;
+}
+
+.gallery-photo:hover img {
+    transform:scale(1.035);
+}
+
+.activity-gallery .gallery-photo img {
+    aspect-ratio:4/3;
+}
+
+.gallery-card figcaption {
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    padding:16px 0 12px;
+    font-size:13px;
+    font-weight:500;
+}
+
+.photo-number {
+    font-size:10px;
+    color:#718363;
+    font-variant-numeric:tabular-nums;
+}
+
+.photo-credits {
+    padding:28px 0 44px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.photo-credits summary {
+    cursor:pointer;
+    width:fit-content;
+    color:var(--forest);
+    font-weight:600;
+    padding:10px 0;
+}
+
+.photo-credits ol {
+    padding-left:24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 36px;
+}
+
+.photo-credits a {
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+.photo-credits li {
+    padding-left:4px;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:900px) {
+    .page-next-actions {
+        flex-shrink:1;
+    }
+    .page-intro-inner,.gallery-page .page-intro-inner {
+        gap:30px;
+    }
+    .page-intro h1 {
+        font-size:48px;
+        letter-spacing:-2px;
+    }
+    .emblem-label {
+        font-size:8px;
+        letter-spacing:1px;
+    }
+    .gallery-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:24px;
+    }
+    .page-next {
+        flex-wrap:wrap;
+    }
+    .awareness-page .page-intro-inner {
+        grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);
+        gap:35px;
+    }
+    .awareness-page .page-intro h1 {
+        font-size:clamp(46px,6vw,68px);
+        letter-spacing:-3px;
+    }
+    .emblem-stage {
+        min-height:260px;
+    }
+    .goal-badge {
+        min-width:78px;
+        padding:9px 10px;
+    }
+    .goal-badge strong {
+        font-size:23px;
+    }
+    .goal-badge small {
+        font-size:6px;
+    }
+}
+
+@media(max-width:600px) {
+    .page-intro {
+        padding-top:26px;
+        padding-bottom:38px;
+    }
+    .page-intro-inner,.gallery-page .page-intro-inner {
+        grid-template-columns:1fr;
+        gap:28px;
+    }
+    .breadcrumb {
+        font-size:11px;
+        margin-bottom:28px;
+    }
+    .page-intro h1 {
+        font-size:clamp(36px,10vw,52px);
+        letter-spacing:-1.8px;
+    }
+    .page-intro-copy>p:not(.eyebrow) {
+        font-size:14px;
+    }
+    .page-emblem {
+        display:none;
+    }
+    .gallery-index {
+        display:flex;
+        align-items:center;
+        gap:22px;
+        padding-left:22px;
+    }
+    .gallery-index strong {
+        font-size:50px;
+        letter-spacing:-2px;
+    }
+    .gallery-index p {
+        margin:0;
+    }
+    .gallery-collection,.photo-credits,.page-next {
+        width:86%;
+    }
+    .gallery-collection {
+        padding-top:36px;
+    }
+    .gallery-grid {
+        gap:18px 14px;
+    }
+    .gallery-heading h2 {
+        font-size:23px;
+    }
+    .gallery-card figcaption {
+        gap:7px;
+        font-size:12px;
+        line-height:1.6;
+        padding:12px 0 0;
+    }
+    .gallery-photo {
+        border-radius:10px;
+    }
+    .photo-credits ol {
+        grid-template-columns:1fr;
+    }
+    .page-next {
+        padding:32px 0;
+    }
+    .page-next h2 {
+        font-size:25px;
+    }
+    .awareness-page .page-intro {
+        padding-top:26px;
+        padding-bottom:48px;
+    }
+    .awareness-page .page-intro-inner {
+        grid-template-columns:1fr;
+        gap:20px;
+    }
+    .awareness-page .page-intro h1 {
+        font-size:clamp(42px,12vw,58px);
+        letter-spacing:-2.8px;
+    }
+    .awareness-page .page-intro-copy>p:not(.eyebrow) {
+        font-size:14px;
+    }
+    .awareness-page .page-emblem {
+        display:flex;
+        min-height:270px;
+        padding-top:4px;
+    }
+    .emblem-stage {
+        min-height:220px;
+        margin-top:0;
+    }
+    .awareness-page .page-emblem svg {
+        max-width:260px;
+    }
+    .goal-badge-land {
+        top:19px;
+        left:7%;
+    }
+    .goal-badge-climate {
+        right:7%;
+        bottom:20px;
+    }
+    .awareness-page .emblem-caption {
+        font-size:25px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .gallery-photo img {
+        transition:none;
+    }
+    .gallery-photo:hover img {
+        transform:none;
+    }
+}

@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-identity"><a class="footer-brand" href="index.jsp"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M32 7C12 4 5 13 8 25c3 12 23 13 25-1 1-6 0-12-1-17Z"/><path d="m14 17 12 13M19 22l1-8M24 27l7-1"/></svg></span><span>Green Campus<small>UiTM Shah Alam</small></span></a><p>A little care today. A greener campus tomorrow.</p></div>
+            <nav class="footer-nav" aria-label="Footer navigation"><a href="index.jsp">Home</a><a href="sdg.jsp">SDG &amp; Awareness</a><a href="gallery.jsp">Gallery</a><a href="activities.jsp">Activities &amp; Guidelines</a><a href="developer.jsp">Meet the Developer</a><a class="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a></nav>
+        </div>
+        <div class="footer-bottom"><small>© <%= java.time.Year.now() %> UiTM Green Campus Initiative · CSC584 student project</small><span>ROOTED IN COMMUNITY.</span></div>
+    </footer>
