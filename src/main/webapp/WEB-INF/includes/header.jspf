@@ -1,16 +1,16 @@
 <%@ page pageEncoding="UTF-8" %>
     <header class="site-header">
-        <a class="brand" href="index.jsp" aria-label="UiTM Green Campus home">
+        <a class="brand" href="<%= request.getContextPath() %>/" aria-label="UiTM Green Campus home">
             <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M32 7C12 4 5 13 8 25c3 12 23 13 25-1 1-6 0-12-1-17Z"/><path d="m14 17 12 13M19 22l1-8M24 27l7-1"/></svg></span>
             <span>Green Campus<small>UNIVERSITI TEKNOLOGI MARA</small></span>
         </a>
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-            <a href="index.jsp"<%= "home".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Home</a>
-            <a href="sdg.jsp"<%= "sdg".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>SDG &amp; Awareness</a>
-            <a href="gallery.jsp"<%= "gallery".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Gallery</a>
-            <a href="activities.jsp"<%= "activities".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Activities</a>
-            <a href="developer.jsp"<%= "developer".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Meet the Developer</a>
+            <a href="<%= request.getContextPath() %>/"<%= "home".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Home</a>
+            <a href="<%= request.getContextPath() %>/sdg"<%= "sdg".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>SDG &amp; Awareness</a>
+            <a href="<%= request.getContextPath() %>/gallery"<%= "gallery".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Gallery</a>
+            <a href="<%= request.getContextPath() %>/activities"<%= "activities".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Activities</a>
+            <a href="<%= request.getContextPath() %>/developer"<%= "developer".equals(currentPage) ? " class=\"active\" aria-current=\"page\"" : "" %>>Meet the Developer</a>
         </nav>
         <button class="button button-small header-join" type="button" data-register>Join the movement <span aria-hidden="true">↗</span></button>
     </header>

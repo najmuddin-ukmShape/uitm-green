@@ -86,7 +86,7 @@
     };
 
     const revealTargets = document.querySelectorAll(
-        '.purpose-card, .organizer-strip, .initiative-intro, .venue-panel, ' +
+        '.purpose-card, .organizer-strip, .initiative-intro, .venue-panel, .venue-banner-layout, ' +
         '.section-heading, .sdg-detail, .benefits, .event-meta, .event-steps li, ' +
         '.bring-along, .join-banner, .site-footer, .page-intro, .gallery-card, ' +
         '.developer-intro, .developer-portrait, .developer-details, .developer-contact, .developer-project'
@@ -95,6 +95,13 @@
         entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
             revealed.add(entry.target);
             revealObserver.unobserve(entry.target);
+            if (entry.target.matches('.venue-banner-layout')) {
+                entry.target.querySelectorAll('.venue-banner-copy > *').forEach((element, index) => {
+                    enter(element, index * 70);
+                });
+                enter(entry.target.nextElementSibling, 260);
+                return;
+            }
             enter(entry.target, Math.min(index, 3) * 100);
         });
     }, { threshold:0.12 });
@@ -134,6 +141,16 @@
     });
     const hero = document.querySelector('.hero');
     if (hero) heroObserver.observe(hero);
+    const venueMedia = document.querySelector('.venue-banner-media');
+    if (venueMedia) {
+        // Keep the photo's zoom progress when scrolling away and back.
+        const venueObserver = new IntersectionObserver(([entry]) => {
+            const visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+            venueMedia.classList.toggle('venue-photo-visible', visible);
+            if (visible) venueMedia.classList.add('venue-photo-started');
+        }, { threshold:[0, 0.15] });
+        venueObserver.observe(venueMedia);
+    }
     document.addEventListener('visibilitychange', () => {
         root.classList.toggle('page-idle', document.hidden);
     });

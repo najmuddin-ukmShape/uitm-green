@@ -6,7 +6,7 @@
 **Event venue:** Amphitheatre, UiTM Shah Alam  
 **Submission:** Week 14, via UiTM UFUTURE (exact date to be confirmed)
 
-> **Project status (17 December 2026):** Five public JSP pages share navigation, footer and registration preview. Home includes a real, credited Amphitheatre banner, the assignment's exact Maps link and venue rationale. Gallery contains eight credited reference photographs; strict native-sapling identification/stage remains qualified. Event date/time, registration persistence, database, authentication and admin dashboard remain pending. See [implementation notes](docs/landing-page.md), [venue sources](docs/venue-sources.md) and [requirements audit](docs/requirements-audit.md).
+> **Project status (17 December 2026):** Five public JSP pages share navigation, footer and registration preview. Home includes a credited Amphitheatre venue photo, the assignment's exact Maps link, venue rationale and a labelled demo schedule. Gallery restores the original four nursery photos and short captions alongside four credited student-activity photos; identification limits are recorded in the gallery sources. MySQL schema and JDBC connection are implemented and verified on port **3307**. Registration and admin login remain UI previews; submission persistence, authentication and dashboard remain pending. The rubric's real-photo hero placement still needs resolution. See [database setup](database/README.md), [implementation notes](docs/landing-page.md), [gallery sources](docs/gallery-images.md), [venue sources](docs/venue-sources.md) and [requirements audit](docs/requirements-audit.md).
 
 ## 1. Project overview
 
@@ -70,6 +70,10 @@ Requirements:
 
 ### 2.3 Administrator portal
 
+Current preview: [Admin login](http://localhost:8080/uitm-green-campus/login), mapped to `/login` within the application. Includes username/password validation and password visibility control. This is an interface preview; credentials are not sent or saved, and database authentication is still pending.
+
+Public navigation uses clean URLs: `/`, `/sdg`, `/activities`, `/gallery`, and `/developer`. Routes are relative to the deployed application context (currently `http://localhost:8080/uitm-green-campus`). JSP files render these routes through `WEB-INF/web.xml`; existing public `.jsp` URLs remain supported.
+
 - **Login:** verify administrator credentials against the database.
 - **Access control:** protect administrative routes with `HttpSession`; redirect unauthenticated users to login even if they enter a dashboard URL directly.
 - **Dashboard:** list registered volunteers using **jQuery DataTables** with live search, column sorting, filtering and pagination.
@@ -88,7 +92,7 @@ Requirements:
 | Servlet container | Apache Tomcat **10.1.62** | Uses Jakarta Servlet namespaces (`jakarta.servlet.*`). |
 | Pages | JSP + HTML/CSS/JavaScript | JSP and Java Servlets are required by the assignment. |
 | Backend | Java Servlets, JDBC | To be implemented. |
-| Database | MySQL via existing Laragon installation | Database connection is **not yet configured**. Verify host/port/credentials. |
+| Database | MySQL 8.0.30 via Laragon | `uitm_green_campus` at `127.0.0.1:3307`; JDBC connection and schema verified. |
 | UI framework | Bootstrap 5 (recommended) | Optional styling tool, not a substitute for JSP/Servlets. |
 | Admin table | jQuery DataTables | Required by the assignment; to be implemented. |
 
@@ -331,68 +335,34 @@ uitm-green-campus/
 
 ## 9. Maven configuration to add next
 
-The current WAR packaging works, but the project must be extended before writing Servlets or connecting MySQL.
+WAR packaging includes MySQL Connector/J and the JDBC connection helper. Servlet dependencies must still be added before implementing registration/authentication endpoints.
 
 **Planned dependencies/configuration:**
 
 | Dependency or plugin | Why it is needed | Important detail |
 | --- | --- | --- |
 | `jakarta.servlet:jakarta.servlet-api` | Servlet classes and filters | Use a Tomcat 10.1-compatible Servlet **6.0** API with Maven scope `provided`. |
-| `com.mysql:mysql-connector-j` | JDBC driver for MySQL | Version should be selected and tested during implementation. |
+| `com.mysql:mysql-connector-j` | JDBC driver for MySQL | Version `26.10.0` installed and tested against local MySQL 8.0.30. |
 | Maven Compiler Plugin | Compile Java source | Set `maven.compiler.release` (for example `21`) deliberately. |
-| JUnit (recommended) | Automated testing | Tests must be written; `BUILD SUCCESS` alone is not proof of test coverage. |
+| JUnit | Automated testing | Six opt-in database integration tests; enable with `DB_INTEGRATION_TEST=true`. |
 
 Tomcat 10.1 expects **`jakarta.servlet.*`**, not legacy **`javax.servlet.*`** imports. Keep `pom.xml` aligned with the Servlet container rather than adding an unrelated Java web framework.
 
-## 10. Database plan (not implemented yet)
+## 10. Database implementation
 
-The assignment requires saving volunteers to a database and verifying administrator login credentials against it. MySQL can be reused from **Laragon**, but a separate project database must be created.
+Database `uitm_green_campus` has been created on Laragon MySQL at **127.0.0.1:3307**. Both tables are empty; no default administrator is seeded.
 
-**Proposed database name:** `uitm_green_campus`
+- Schema: `database/uitm_green_campus.sql`.
+- dbdiagram.io source: `database/uitm_green_campus.dbml`.
+- Defaults: `src/main/resources/database.properties`.
+- JDBC helper: `src/main/java/my/edu/uitm/greencampus/config/DatabaseConnection.java`.
+- Import, environment setup and test instructions: [database README](database/README.md).
 
-### Proposed `volunteers` table
+`volunteers` stores the six required form fields, unique student ID/email and automatic `registered_at`. `admins` stores unique username, password hash, active status and automatic `created_at`. No foreign key is required between these independent tables.
 
-| Column | Suggested type | Purpose |
-| --- | --- | --- |
-| `id` | `BIGINT` auto-increment PK | Internal row ID. |
-| `student_id` | `VARCHAR(25)` | Student identifier (unique recommended). |
-| `full_name` | `VARCHAR(150)` | Full name. |
-| `program_code` | `VARCHAR(20)` | Program code. |
-| `email` | `VARCHAR(150)` | Student email (unique recommended). |
-| `contact_number` | `VARCHAR(25)` | Phone number, stored as text. |
-| `tshirt_size` | `VARCHAR(10)` | Selected size. |
-| `created_at` | `TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | Automatic registration time. |
+Set `DB_USER` and, when required, `DB_PASSWORD` in the environment of the process starting Tomcat. `DB_HOST`, `DB_PORT` and `DB_NAME` override bundled development defaults. The helper sets UTC session time; dashboard formatting should use `Asia/Kuala_Lumpur`.
 
-### Proposed `admins` table
-
-| Column | Suggested type | Purpose |
-| --- | --- | --- |
-| `id` | `BIGINT` auto-increment PK | Internal row ID. |
-| `username` | `VARCHAR(100)` unique | Admin login name. |
-| `password_hash` | `VARCHAR(255)` | Secure hash, **never plaintext**. |
-| `created_at` | `TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | Account creation time. |
-
-### MySQL setup when this phase begins
-
-1. Start the **MySQL** service in Laragon. There is no need to reinstall MySQL solely for this assignment.
-2. Confirm the actual **host**, **port**, **database user** and **password** in Laragon. Do not assume the port is `3306` or `3307`; check your machine.
-3. Create the `uitm_green_campus` database and tables using an SQL script in `database/uitm_green_campus.sql` (to be written).
-4. Create a project-specific database account with appropriate privileges where practical, instead of using a highly privileged account in deployed code.
-5. Implement a `DatabaseConnection` helper and DAO classes with JDBC.
-6. Verify insert and select operations using temporary sample data.
-7. Supply an importable, working `.sql` script in the Week 14 submission.
-
-**Example settings names (illustrative; the Java code does not read these yet):**
-
-```text
-DB_HOST=127.0.0.1
-DB_PORT=<confirm your Laragon MySQL port>
-DB_NAME=uitm_green_campus
-DB_USER=<local database username>
-DB_PASSWORD=<local database password>
-```
-
-Do not commit real passwords, tokens, or personal student records to GitHub. When configuration is implemented, inject sensitive values through environment variables or an appropriately excluded local configuration file.
+Six opt-in integration tests passed against port 3307, covering inserts/reads, timestamps, uniqueness, required fields and enum values. Test rows are rolled back. Registration submission, admin authentication and dashboard wiring remain pending.
 
 ## 11. Intended request and data flows
 
@@ -444,7 +414,7 @@ The admin login and dashboard should be implemented as genuinely protected serve
 - [x] Deploy the starter app and verify the `Hello World!` JSP page.
 - [ ] Configure Servlet API, JDBC driver and compiler settings in `pom.xml`.
 - [ ] Create and test a working Java Servlet endpoint.
-- [ ] Create the MySQL database and test JDBC connectivity.
+- [x] Create the MySQL database and test JDBC connectivity on port 3307.
 - [ ] Implement shared public navigation and footer.
 - [ ] Implement the five public pages with all prescribed content/media counts.
 - [ ] Implement the volunteer registration form, validation, Servlet and database insert.
@@ -462,7 +432,7 @@ The admin login and dashboard should be implemented as genuinely protected serve
 - [ ] All five required pages load with consistent navigation and footer.
 - [ ] Home page contains the correct Amphitheatre photograph, event details, registration link and working Google Maps link opening in a new tab.
 - [ ] SDG page has **2 SDG cards** and **4 benefit cards** with accurate text and relevant imagery.
-- [ ] Gallery has **exactly 8 images** (4 saplings + 4 venue/activities), each with a caption under 10 words.
+- [x] Gallery displays **exactly 8 images** with captions under 10 words; native-tree identification limits are recorded in `docs/gallery-images.md`.
 - [ ] Guidelines page shows **4 steps** with images and a bring-along checklist.
 - [ ] Developer page contains all required personal details.
 - [ ] Layout works on mobile and desktop; navigation, labels and images are accessible.
@@ -595,4 +565,4 @@ This project folder is inside a directory named `GitHub`, but publishing is opti
 
 ---
 
-**Next implementation milestone:** Update `pom.xml` for Servlet API and MySQL Connector/J, create one small functioning `@WebServlet` endpoint, build and redeploy it, and test it in Tomcat before creating the database-backed registration form.
+**Next implementation milestone:** Add the Servlet API, implement server-side registration validation and a JDBC DAO using the existing connection helper, then connect the form and verify it in Tomcat.

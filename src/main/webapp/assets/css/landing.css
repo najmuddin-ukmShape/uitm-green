@@ -877,18 +877,83 @@ h2 em {
     box-shadow:0 16px 40px #203b2a06;
 }
 
+.venue-showcase {
+    margin:48px var(--content-gutter) 0;
+}
+
 .venue-banner {
-    margin:38px var(--content-gutter) 0;
+    margin:0;
+}
+
+.venue-banner-layout {
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.85fr);
+    min-height:clamp(360px,29vw,420px);
+    overflow:hidden;
+    border:1px solid #dce5d3;
+    border-radius:16px;
+    background:#edf2e6;
+}
+
+.venue-banner-copy {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    padding:clamp(26px,2.8vw,40px);
+}
+
+.venue-banner-copy .eyebrow {
+    margin-bottom:22px;
+    font-size:10px;
+}
+
+.venue-banner-copy h2 {
+    margin:0 0 14px;
+    font-size:clamp(28px,2.7vw,42px);
+    line-height:1.12;
+    letter-spacing:-1.6px;
+}
+
+.venue-banner-copy h2 span {
+    display:block;
+}
+
+.venue-banner-location {
+    color:#465941;
+    font-size:12px;
+    line-height:1.6;
+    margin-bottom:24px;
+}
+
+.venue-banner-description {
+    max-width:260px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.venue-banner-copy .text-link {
+    margin-top:0;
+    padding:10px 0;
+    border-bottom:1px solid #9cac8d;
+}
+
+.venue-banner-media {
+    position:relative;
+    min-width:0;
+    overflow:hidden;
 }
 
 .venue-banner img {
+    position:absolute;
+    inset:0;
     display:block;
     width:100%;
-    height:auto;
-    aspect-ratio:2 / 1;
+    height:100%;
     object-fit:cover;
-    object-position:center 55%;
-    border-radius:18px;
+    object-position:center;
 }
 
 .venue-banner figcaption {
@@ -896,9 +961,10 @@ h2 em {
     justify-content:space-between;
     flex-wrap:wrap;
     gap:6px 20px;
-    padding:12px 0;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
     color:var(--muted);
-    font-size:11px;
+    font-size:12px;
     line-height:1.6;
 }
 
@@ -907,10 +973,60 @@ h2 em {
     text-underline-offset:3px;
 }
 
-@media(max-width:700px) {
-    .venue-banner img {
+@media(prefers-reduced-motion:no-preference) {
+    .venue-banner-copy .text-link>span[aria-hidden] {
+        transition:transform .25s ease;
+    }
+    .venue-banner-copy .text-link:is(:hover,:focus-visible)>span[aria-hidden] {
+        transform:translate(3px,-3px);
+    }
+}
+
+@keyframes venue-photo-zoom {
+    from { transform:scale(1); }
+    to { transform:scale(1.06); }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .motion-enabled .venue-photo-started img {
+        animation:venue-photo-zoom 5s ease-in-out both;
+        animation-play-state:paused;
+    }
+    .motion-enabled .venue-photo-visible img {
+        animation-play-state:running;
+    }
+    .page-idle .venue-photo-started img,
+    .dialog-open .venue-photo-started img {
+        animation-play-state:paused;
+    }
+}
+
+@media(max-width:900px) {
+    .venue-banner-layout {
+        grid-template-columns:minmax(0,1fr);
+        min-height:0;
+    }
+    .venue-banner-copy {
+        padding:28px;
+    }
+    .venue-banner-copy h2 span {
+        display:inline;
+    }
+    .venue-banner-copy h2 {
+        font-size:clamp(26px,7.5vw,34px);
+    }
+    .venue-banner-copy .eyebrow {
+        margin-bottom:12px;
+    }
+    .venue-banner-location {
+        margin-bottom:12px;
+    }
+    .venue-banner-description {
+        max-width:440px;
+        margin-bottom:14px;
+    }
+    .venue-banner-media {
         aspect-ratio:1131 / 848;
-        border-radius:12px;
     }
 }
 

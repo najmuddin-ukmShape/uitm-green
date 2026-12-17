@@ -8,7 +8,7 @@ The assignment PDF includes a hyperlink annotation on its first page:
 
 - https://maps.app.goo.gl/5VaSy5Rq6kdskYmx9
 - Following the link returned HTTP 200 and Google Maps place **Amphitheatre,UiTM Shah Alam**, coordinates **3.068107, 101.501149**.
-- Both Home Maps actions now use this assignment-supplied link, with `target="_blank"` and `rel="noopener noreferrer"`.
+- All three Home Maps actions use this assignment-supplied link, with `target="_blank"` and `rel="noopener noreferrer"`.
 
 ## Venue banner
 
@@ -17,7 +17,7 @@ The assignment PDF includes a hyperlink annotation on its first page:
 - Article: [Suara Alam dan Kreativiti Pelajar: Festival Rhythmba 2024](https://news.uitm.edu.my/2024/01/suara-alam-dan-kreativiti-pelajar-festival-rhythmba-2024/), published 9 January 2024; article byline Syaabani Rafie, Adlin Ezzati.
 - Original image: https://news.uitm.edu.my/wp-content/uploads/2024/01/WhatsApp-Image-2024-01-07-at-3.43.32-AM-2.jpeg
 - The first article photograph shows a group in front of the venue's stepped seating. The article identifies the event location as Amphitheater UiTM Shah Alam and event date as 6 January 2024.
-- Stored unchanged at 1131 x 848 pixels; CSS crops the desktop banner and displays the full frame on mobile. Visible caption identifies the historical event and links to the publisher.
+- Stored unchanged at 1131 x 848 pixels; the Home venue banner pairs a compact heading/directions panel with a wider photograph. The desktop row targets a 360-420px minimum height and can grow with its text. Mobile stacks the text above the full image frame. Visible caption identifies the historical event and links to the publisher.
 - The article does not name the individual photographer or provide a Creative Commons licence. Copyright remains with the original rights holder; this project does not claim an open licence for this image.
 
 ## Venue rationale
@@ -28,4 +28,4 @@ The linked NewsHub report independently documents tree planting and environmenta
 
 ## Unresolved content
 
-The assignment specifies that an event date and time must be displayed but supplies neither. The 2024 event date belongs to a different programme and must not be reused as the current schedule. Home retains `To be announced` until the user supplies or approves this project's schedule.
+The assignment specifies that an event date and time must be displayed but supplies neither. The 2024 event date belongs to a different programme and must not be reused as the current schedule. At the user's request, Home now displays a dummy schedule: 16 January 2027, 8:00 AM-12:00 PM MYT, labelled `Demo schedule`. These values are for demonstration, not an organiser-confirmed event.

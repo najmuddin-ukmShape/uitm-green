@@ -21,7 +21,7 @@
         <section class="page-intro" aria-labelledby="page-title">
             <div class="page-intro-inner">
                 <div class="page-intro-copy">
-                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.jsp">Home</a><span aria-hidden="true">/</span><span aria-current="page">Gallery</span></nav>
+                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="<%= request.getContextPath() %>/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Gallery</span></nav>
                     <p class="eyebrow">A FIELD NOTE IN PHOTOGRAPHS</p>
                     <h1 id="page-title">Room to <em>grow.</em></h1>
                     <p>Native beginnings. Shared effort. A glimpse of what care can grow.</p>
@@ -89,7 +89,7 @@
             <p>Images are resized and compressed for this site, with crops applied in the grid. Photo derivatives retain their listed licences. Select a photo to view its full frame.</p>
             <p>Native-range references: <a href="https://powo.science.kew.org/taxon/77298395-1">Meranti tembaga</a>, <a href="https://www.mybis.gov.my/art/785">Ketapang</a>, <a href="https://powo.science.kew.org/taxon/719801-1">Bakau minyak</a>. The Danum Valley nursery source identifies its plants to the genus <i>Dipterocarpus</i>.</p>
         </details>
-        <aside class="page-next"><div><p class="eyebrow">YOUR TURN TO GROW</p><h2>Be part of the next chapter.</h2></div><div class="page-next-actions"><a class="text-link" href="activities.jsp">Plan your planting day <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
+        <aside class="page-next"><div><p class="eyebrow">YOUR TURN TO GROW</p><h2>Be part of the next chapter.</h2></div><div class="page-next-actions"><a class="text-link" href="<%= request.getContextPath() %>/activities">Plan your planting day <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
     </main>
     <%@ include file="WEB-INF/includes/footer.jspf" %>
 </div>

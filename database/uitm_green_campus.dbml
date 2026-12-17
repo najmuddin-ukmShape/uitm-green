@@ -1,0 +1,40 @@
+Project uitm_green_campus {
+  database_type: 'MySQL'
+}
+
+Enum shirt_size {
+  XS
+  S
+  M
+  L
+  XL
+  "2XL"
+  "3XL"
+}
+
+Table volunteers {
+  id "bigint unsigned" [pk, increment, not null]
+  student_id varchar(10) [not null, unique]
+  full_name varchar(100) [not null]
+  program_code varchar(9) [not null]
+  email varchar(254) [not null, unique]
+  contact_number varchar(30) [not null]
+  tshirt_size shirt_size [not null]
+  registered_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+  indexes {
+    registered_at [name: 'idx_volunteers_registered_at']
+  }
+
+  Note: 'One registration per student for this event.'
+}
+
+Table admins {
+  id "bigint unsigned" [pk, increment, not null]
+  username varchar(100) [not null, unique]
+  password_hash varchar(255) [not null, note: 'ASCII, case-sensitive collation in MySQL.']
+  is_active boolean [not null, default: true]
+  created_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+
+  Note: 'Password hashes only. Sessions managed through Java HttpSession.'
+}

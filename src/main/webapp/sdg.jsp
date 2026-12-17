@@ -21,7 +21,7 @@
         <section class="page-intro" aria-labelledby="page-title">
             <div class="page-intro-inner">
                 <div class="page-intro-copy">
-                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.jsp">Home</a><span aria-hidden="true">/</span><span aria-current="page">SDG &amp; Awareness</span></nav>
+                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="<%= request.getContextPath() %>/">Home</a><span aria-hidden="true">/</span><span aria-current="page">SDG &amp; Awareness</span></nav>
                     <p class="eyebrow">THE BIGGER PICTURE</p>
                     <h1 id="page-title">Small roots.<br><em>Wider impact.</em></h1>
                     <p>One tree connects our campus to something bigger. Discover the habitats we can restore and the climate we can help protect.</p>
@@ -32,7 +32,7 @@
             </div>
         </section>
         <%@ include file="WEB-INF/includes/sdg-content.jspf" %>
-        <aside class="page-next"><div><p class="eyebrow">FROM AWARENESS TO ACTION</p><h2>Make it a hands-on day.</h2></div><div class="page-next-actions"><a class="text-link" href="activities.jsp">Explore the event guide <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
+        <aside class="page-next"><div><p class="eyebrow">FROM AWARENESS TO ACTION</p><h2>Make it a hands-on day.</h2></div><div class="page-next-actions"><a class="text-link" href="<%= request.getContextPath() %>/activities">Explore the event guide <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
     </main>
     <%@ include file="WEB-INF/includes/footer.jspf" %>
 </div>

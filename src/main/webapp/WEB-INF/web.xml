@@ -7,4 +7,53 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
   <display-name>Archetype Created Web Application</display-name>
+  <servlet>
+    <servlet-name>home-page</servlet-name>
+    <jsp-file>/index.jsp</jsp-file>
+  </servlet>
+  <servlet>
+    <servlet-name>sdg-page</servlet-name>
+    <jsp-file>/sdg.jsp</jsp-file>
+  </servlet>
+  <servlet>
+    <servlet-name>activities-page</servlet-name>
+    <jsp-file>/activities.jsp</jsp-file>
+  </servlet>
+  <servlet>
+    <servlet-name>gallery-page</servlet-name>
+    <jsp-file>/gallery.jsp</jsp-file>
+  </servlet>
+  <servlet>
+    <servlet-name>developer-page</servlet-name>
+    <jsp-file>/developer.jsp</jsp-file>
+  </servlet>
+  <!-- The empty pattern matches only the application root, leaving assets to Tomcat. -->
+  <servlet-mapping>
+    <servlet-name>home-page</servlet-name>
+    <url-pattern></url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>sdg-page</servlet-name>
+    <url-pattern>/sdg</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>activities-page</servlet-name>
+    <url-pattern>/activities</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>gallery-page</servlet-name>
+    <url-pattern>/gallery</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>developer-page</servlet-name>
+    <url-pattern>/developer</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>admin-login-page</servlet-name>
+    <jsp-file>/WEB-INF/views/admin/login.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>admin-login-page</servlet-name>
+    <url-pattern>/login</url-pattern>
+  </servlet-mapping>
 </web-app>

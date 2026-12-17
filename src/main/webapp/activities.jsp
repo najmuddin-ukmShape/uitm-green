@@ -21,7 +21,7 @@
         <section class="page-intro" aria-labelledby="page-title">
             <div class="page-intro-inner">
                 <div class="page-intro-copy">
-                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.jsp">Home</a><span aria-hidden="true">/</span><span aria-current="page">Activities &amp; Guidelines</span></nav>
+                    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="<%= request.getContextPath() %>/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Activities &amp; Guidelines</span></nav>
                     <p class="eyebrow">A LITTLE PREPARATION. A LASTING DIFFERENCE.</p>
                     <h1 id="page-title">Good days start<br><em>with a plan.</em></h1>
                     <p>Your guide to a day outdoors, from the first hello to the final group photo. Bring your essentials. We will grow together.</p>
@@ -31,7 +31,7 @@
             </div>
         </section>
         <%@ include file="WEB-INF/includes/activities-content.jspf" %>
-        <aside class="page-next"><div><p class="eyebrow">READY FOR YOUR DAY OUT?</p><h2>Come plant with us.</h2></div><div class="page-next-actions"><a class="text-link" href="gallery.jsp">Explore the gallery <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
+        <aside class="page-next"><div><p class="eyebrow">READY FOR YOUR DAY OUT?</p><h2>Come plant with us.</h2></div><div class="page-next-actions"><a class="text-link" href="<%= request.getContextPath() %>/gallery">Explore the gallery <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
     </main>
     <%@ include file="WEB-INF/includes/footer.jspf" %>
 </div>

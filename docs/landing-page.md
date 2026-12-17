@@ -7,12 +7,12 @@ The assignment PDF was read before implementation. This milestone replaces the s
 - Edge-to-edge layout without an outer green frame, large headline, locally stored forest-island concept artwork and three purpose cards.
 - Shared page navigation, mobile menu, skip link, reduced-motion support and footer across Home, SDG & Awareness, Gallery, Activities & Guidelines, and Meet the Developer.
 - Staggered hero entrances, gentle floating-island motion, scroll reveals and animated button arrows. Reduced-motion preferences disable animations. Ambient motion pauses when the hero is offscreen, the tab is hidden or the registration dialog is open. The visible motion control was removed at the user's request.
-- Programme overview, organizer, venue rationale and the assignment-supplied Google Maps location opening in a new tab on Home. A full-width Amphitheatre photograph from UiTM NewsHub is labelled Rhythmba 2024 and credited to its source. Home keeps only a concise event preview; SDG goals, event steps and the bring-along list live on their dedicated pages.
+- Programme overview, organizer, venue rationale and the assignment-supplied Google Maps location opening in a new tab on Home. An Amphitheatre photograph beside the venue text is labelled Rhythmba 2024 and credited to UiTM NewsHub. Home keeps only a concise event preview; SDG goals, event steps and the bring-along list live on their dedicated pages.
 - Native registration dialog with six required fields, student-email validation, Clear action and explicit preview feedback. No form data is transmitted or stored.
-- Event date and time marked as to be announced.
+- User-requested dummy event schedule: 16 January 2027, 8:00 AM-12:00 PM MYT, labelled "Demo schedule".
 - Illustrated packing checklist for outdoor attire/closed-toe shoes, a refillable water bottle and sunscreen, with visible bullets and a stacked mobile layout.
 - Separate SDG page with two illustrated goal cards and four environmental benefits; separate Activities page with four illustrated steps and the packing list. Home links to these focused pages instead of repeating their full content.
-- Gallery with exactly eight local photographs: four native tree nursery/seedling photos and four past student tree-planting photos, each caption under ten words. Activity photos show Oregon students in 2018 and are identified accordingly. Expandable credits contain authors, sources, licences and native-range references.
+- Gallery with exactly eight local photographs: the original Meranti, Danum Valley, Ketapang and Bakau nursery photos, restored at the user's request, plus four past student tree-planting photos. Short captions contain under ten words. Activity photos show Oregon students in 2018 and are identified accordingly. Expandable credits contain matching authors, sources, licences and native-range references.
 
 - Meet the Developer includes the supplied name, student ID, program code, faculty, email and phone, shared navigation/footer, responsive profile layout and scroll reveals. The supplied personal portrait is stored locally and displayed beside the introduction, followed by academic and contact panels.
 - Contact-number validation requires 9-15 actual digits, permits an optional leading + and single spaces/hyphens between digits, and rejects malformed separator-only input such as `0--------`. Custom error state clears on correction/reset. Run `node --test --test-isolation=none tests/contact-validation.test.cjs` for regression checks.
@@ -21,10 +21,11 @@ The assignment PDF was read before implementation. This milestone replaces the s
 
 See `docs/requirements-audit.md` for the detailed requirement-by-requirement assessment against the assignment PDF.
 
-All five public pages now exist. Add the JDBC registration Servlet, database and protected administrator portal. Supply or approve the event date/time. The real venue banner, assignment Maps link and brief-based venue rationale are implemented; evidence is in `docs/venue-sources.md`. The generated landscape remains decorative concept artwork. Gallery's student-activity references meet the permitted category, but strict native-sapling stage/species verification remains qualified in `docs/requirements-audit.md`.
+All five public pages now exist, including the requested demo schedule. MySQL schema and JDBC connection are implemented on port 3307; add the registration Servlet/DAO and protected administrator portal. Database setup is in `database/README.md`. The real venue photo, assignment Maps link and brief-based venue rationale are implemented; evidence is in `docs/venue-sources.md`. The opening hero remains decorative concept artwork, so the rubric's real-photo hero placement needs resolution. Gallery's current sources and identification limits are documented in `docs/gallery-images.md`.
 
 ## Files and preview
 
+- Clean public routes: `/`, `/sdg`, `/activities`, `/gallery`, `/developer`; admin preview: `/login`. These are relative to the application's context path and map to JSP views in `WEB-INF/web.xml`. Navigation, breadcrumbs, cross-page fragments and login return links use context-aware clean URLs. Existing public `.jsp` URLs remain supported.
 - Pages: `src/main/webapp/index.jsp`, `src/main/webapp/sdg.jsp`, `src/main/webapp/activities.jsp`, `src/main/webapp/gallery.jsp`, `src/main/webapp/developer.jsp`
 - Shared fragments: `src/main/webapp/WEB-INF/includes/*.jspf` (each explicitly UTF-8)
 - Styles: `src/main/webapp/assets/css/landing.css`, `src/main/webapp/assets/css/pages.css`, `src/main/webapp/assets/css/developer.css`
@@ -40,6 +41,8 @@ Typography uses Google Fonts (Manrope and DM Sans), with Segoe UI and sans-serif
 
 ## Verification
 
+- Sapling replacement: six widths (320-1920px), eight decoded photos with correct dimensions, captions under ten words, eight credits and working full-frame links passed. No horizontal overflow or JavaScript errors. Desktop/mobile screenshots visually inspected; Maven WAR packaging passed.
+- Clean-route update: verified all six routes at 390px and 1440px, asset/image loading, active navigation, mobile menus, registration dialogs, 20 fragment links, cross-page navigation, login return and legacy JSP URLs. No local HTTP or JavaScript errors; `mvn -o package` passed.
 - Maven WAR packaging succeeded offline using the existing dependency cache. The sandbox prevented Maven from creating lock files in the user cache; verification used `mvn -o -Daether.syncContext.named.factory=noop package` for this single build only, without changing project Maven settings.
 - JavaScript passed `node --check`.
 - HTTP 200 from Tomcat, with the JSP year expression rendered rather than exposed as source.
@@ -62,6 +65,21 @@ Typography uses Google Fonts (Manrope and DM Sans), with Segoe UI and sans-serif
 - Verified shared navigation, active-page state after scrolling, mobile navigation and Escape dismissal, registration-dialog opening/focus return, unique IDs, and 27 local links/fragment targets.
 - Checked normal and reduced-motion modes without JavaScript errors. Explicit UTF-8 directives on shared fragments preserve arrows, punctuation and the copyright symbol.
 - Desktop/mobile screenshots visually inspected. `mvn -o package` and `node --check src/main/webapp/assets/js/landing.js` passed; Maven has no automated project tests.
+
+### Venue banner refinement (17 December 2026)
+
+- Narrowed the text panel, brought directions closer to the description, and aligned the caption/credit beneath a wider photograph. Mobile retains the full image frame.
+- Added a one-time staggered text reveal using the existing IntersectionObserver and Web Animations lifecycle. The photo automatically zooms from 100% to 106% over five seconds when visible, then holds. Its frame stays fixed; the directions arrow responds to hover/keyboard focus.
+- Photo zoom pauses offscreen, while the tab is hidden, or while registration is open. Reduced motion disables zoom and cancels active reveals immediately. Content remains visible without JavaScript, and keyboard focus cancels the focused element's entrance animation.
+- Verified eight widths (320-1920px), image decoding, keyboard focus, seven one-time reveal animations, runtime reduced-motion cancellation, hover zoom, no-JavaScript readability and the Home registration dialog. Desktop/mobile screenshots inspected; JavaScript syntax and Maven WAR packaging pass.
+- Follow-up replaced hover zoom and the photo's reverse-scale entrance with automatic zoom-in. Verified 100%, 103% and 106% timeline positions at 390px and 1440px, fixed-frame geometry, offscreen/dialog pause and resume, and runtime reduced-motion cancellation. JavaScript syntax and Maven packaging pass.
+
+## Admin login preview
+
+- Application route `/login` maps through `WEB-INF/web.xml` to `WEB-INF/views/admin/login.jsp`. Preview URL: `http://localhost:8080/uitm-green-campus/login`.
+- Green split-panel layout with username/password fields, accessible password visibility control, required-field validation and explicit preview feedback. Assets: `assets/css/login.css` and `assets/js/login.js`.
+- Public navigation has no admin button. Submission stays in the browser; database authentication and session protection remain pending. Without JavaScript, the preview submit button stays disabled.
+- Verified HTTP 200, eight responsive widths (320-1920px), blank/required validation, keyboard password toggle, feedback clearing, no submission requests or session cookies, no-JavaScript fallback and Home navigation. Direct access to the JSP under `WEB-INF` returns 404. JavaScript syntax and Maven packaging pass.
 
 ## Generated asset provenance
 

@@ -3,7 +3,7 @@
             <div class="event-inner">
                 <div class="section-heading guide-heading">
                     <h2 id="event-title">Your four steps.</h2>
-                    <a class="text-link" href="index.jsp#event">Event date &amp; venue <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="<%= request.getContextPath() %>/#event">Event date &amp; venue <span aria-hidden="true">↗</span></a>
                 </div>
             <ol class="event-steps">
                 <li>

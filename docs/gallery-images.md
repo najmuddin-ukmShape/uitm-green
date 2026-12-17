@@ -1,10 +1,34 @@
 # Gallery image provenance
 
-The eight JPEGs in `src/main/webapp/assets/images/gallery/` are local copies of Wikimedia Commons photographs, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives.
+The eight photographs displayed by Gallery are local copies of Wikimedia Commons photographs in `src/main/webapp/assets/images/gallery/`, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives. At the user's request, the original Meranti, Danum Valley, Ketapang and Bakau photos and short captions are restored. Four alternative sapling assets remain unused; their attribution is retained below.
 
 The assignment permits four Amphitheatre **or past student green-activity** photos. The activity group uses a documented student planting event in Oregon, USA (2018), explicitly labelled on the page. These are reference images, not photographs of UiTM students or this planned programme.
 
-## Native trees: photos 01-04
+## Alternative sapling research (not displayed)
+
+Updated and source-checked: 17 December 2026. Each replacement has a source description explicitly using **sapling**, a species-level identification (including the common name jamun for *Syzygium cumini*), and separate botanical evidence of Malaysian native range. Meranti and Cengal are examples in the assignment, not mandated species.
+
+| Local file | Subject / sapling evidence | Photographer and date | Licence | Original source |
+| --- | --- | --- | --- | --- |
+| `kerdas-sapling.jpg` | Kerdas, *Archidendron bubalinum*. Description: "Young sapling of A. bubalinum". Location unspecified. | Monarchatto, 27 May 2026 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Sapling_bubalinum.jpg) |
+| `syzygium-cumini-saplings.jpg` | Java plum, *Syzygium cumini*. Description: "Jamun saplings", photographed at the Forest Extension Center herbal garden, Sithar Koyil, Salem, Tamil Nadu, India; Commons places it under *Syzygium cumini*. | Thamizhpparithi Maari, 4 January 2012 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/File:A_image_of_jamun_saplings.JPG) |
+| `tetrameles-nudiflora-sapling.jpg` | Mengkundor, *Tetrameles nudiflora*. Description: "Tetrameles nudiflora sapling in nursery (restoration project) in Seijosa", India. | Aparajita Datta, 27 August 2019 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:AD_Tetrameles_nudiflora_Sapling_(1).jpg) |
+| `casuarina-equisetifolia-sapling.jpg` | Rhu, *Casuarina equisetifolia*. Description: "sapling of Casuarina equisetifolia". Location unspecified. | Vtbijoy, 24 February 2013 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Sapling_of_Casuarina_equisetifolia.jpg) |
+
+### Native-range evidence
+
+- [Kew: Archidendron bubalinum](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:475039-1) lists Malaya, Sumatera and Thailand as native.
+- [NParks: Syzygium cumini](https://www.nparks.gov.sg/FloraFaunaWeb/Flora/3/1/3158) includes Malaysia in its native distribution. [Kew](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:601603-1) also lists Malaya as native.
+- [MyBIS: Tetrameles nudiflora](https://www.mybis.gov.my/sp/27137) identifies Mengkundor and records it in Kedah, Pahang and Perak. MyBIS also labels it Native in the related species listing for [Conservation Malaysia (9), 2009](https://www.mybis.gov.my/pb/4). [Kew](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316103-1) describes its native range as China (S. Yunnan) to Tropical Asia and N. Queensland.
+- [Kew: Casuarina equisetifolia](https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:159856-1) lists Malaya and Borneo as native.
+
+Kew evidence was available through indexed search results; direct automated fetches returned HTTP 403. Commons descriptions were read directly. Sapling labels follow those documented descriptions, not inferred ages or measured stem diameters. Commons also categorizes the Rhu photo under seedlings; its actual title and description explicitly say sapling. Species native range is distinct from the photograph's location: the page does not claim these were photographed at UiTM or in Malaysia. These are educational examples, not a confirmed campus planting list.
+
+### Downloaded derivatives
+
+The Wikimedia thumbnails retain the full source frames: Kerdas 960 x 1280, Java plum 960 x 720, Mengkundor 960 x 1280, Rhu 960 x 1325. No synthetic imagery, species substitution within a photograph, or botanical retouching was used. Only Wikimedia thumbnail resizing/compression and display-time CSS cropping apply. CC BY-SA derivatives remain under their source licences.
+
+## Current native-tree references: photos 01-04
 
 | Local file | Subject and source location | Photographer | Licence | Original source |
 | --- | --- | --- | --- | --- |
@@ -13,7 +37,7 @@ The assignment permits four Amphitheatre **or past student green-activity** phot
 | `ketapang-seedlings.jpg` | Ketapang, *Terminalia catappa*, young plants photographed at Kipahulu, Maui | Forest & Kim Starr | [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) | [Commons](https://commons.wikimedia.org/wiki/File:Starr-040423-0318-Terminalia_catappa-seedlings-Kipahulu_HNP-Maui_(39456317240).jpg) |
 | `mangrove-nursery.jpg` | Mangrove nursery, categorized under *Rhizophora apiculata* on Commons; source description does not identify a location or independently state the species | Diana Wahyuni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Pembibitan_Mangrove.jpg) |
 
-The source descriptions call these young plants seedlings. They are educational nursery/young-tree references, not a confirmed species list for planting at UiTM. In particular, mangroves require suitable coastal habitat.
+These original photos are displayed again at the user's request. Their descriptions use seedlings; that terminology alone does not establish assignment non-compliance. Identification limits remain: the Danum Valley photo specifies only a genus, and the mangrove species relies on category metadata. Meranti and Ketapang have species-level identification and native-range references.
 
 Native distribution references:
 

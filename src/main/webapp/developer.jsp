@@ -20,7 +20,7 @@
     <%@ include file="WEB-INF/includes/header.jspf" %>
     <main id="main">
         <section class="developer-hero" aria-labelledby="developer-name">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.jsp">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meet the Developer</span></nav>
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="<%= request.getContextPath() %>/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Meet the Developer</span></nav>
             <div class="developer-hero-grid">
                 <div class="developer-intro">
                     <p class="eyebrow"><span class="developer-dot" aria-hidden="true"></span>THE PERSON BEHIND GREEN CAMPUS</p>
@@ -61,9 +61,9 @@
         </section>
         <section class="developer-project" id="about-project" aria-labelledby="project-title">
             <div class="developer-project-heading"><p class="eyebrow">THE PROJECT THAT CONNECTS US</p><h2 id="project-title">Built for learning.<br><em>Rooted in purpose.</em></h2><span class="project-course">CSC584 <span>Individual assignment</span></span></div>
-            <div class="developer-project-copy"><p>Green Campus brings UiTM’s tree-planting initiative online, helping students understand its environmental impact and prepare for a day of community action.</p><p>From SDG awareness to planting guidelines, every page is part of the same idea: small actions can help create a greener campus.</p><ul class="project-technologies" aria-label="Public website technologies"><li>JSP</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><a class="text-link" href="sdg.jsp">Discover the initiative <span aria-hidden="true">↗</span></a></div>
+            <div class="developer-project-copy"><p>Green Campus brings UiTM’s tree-planting initiative online, helping students understand its environmental impact and prepare for a day of community action.</p><p>From SDG awareness to planting guidelines, every page is part of the same idea: small actions can help create a greener campus.</p><ul class="project-technologies" aria-label="Public website technologies"><li>JSP</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul><a class="text-link" href="<%= request.getContextPath() %>/sdg">Discover the initiative <span aria-hidden="true">↗</span></a></div>
         </section>
-        <aside class="developer-endnote"><span>One project. A shared purpose.</span><a class="text-link" href="activities.jsp">Find your part in it <span aria-hidden="true">↗</span></a></aside>
+        <aside class="developer-endnote"><span>One project. A shared purpose.</span><a class="text-link" href="<%= request.getContextPath() %>/activities">Find your part in it <span aria-hidden="true">↗</span></a></aside>
     </main>
     <%@ include file="WEB-INF/includes/footer.jspf" %>
 </div>
