@@ -1,10 +1,10 @@
 # Gallery image provenance
 
-The eight photographs displayed by Gallery are local copies of Wikimedia Commons photographs in `src/main/webapp/assets/images/gallery/`, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives. The current plant selection is Meranti tembaga (01), Kerdas (02), Ketapang (03) and Mengkundor (04). Kerdas and Mengkundor replace the less precisely identified Danum Valley and Bakau photographs. Java plum and Rhu remain unused alternatives.
+The eight photographs displayed by Gallery are local copies of Wikimedia Commons photographs in `src/main/webapp/assets/images/gallery/`, downloaded as 960px-wide thumbnails. They are resized/compressed for delivery and visually cropped with CSS; links in the Gallery open the complete local frame. The listed licences apply to the photographs and their derivatives. The current plant selection is Java plum (01), Kerdas (02), Rhu (03) and Mengkundor (04). Java plum and Rhu replace the seedling-described Meranti and Ketapang photographs; Kerdas and Mengkundor replace the less precisely identified Danum Valley and Bakau photographs.
 
 The assignment permits four Amphitheatre **or past student green-activity** photos. The activity group uses a documented student planting event in Oregon, USA (2018), explicitly labelled on the page. These are reference images, not photographs of UiTM students or this planned programme.
 
-## Documented saplings: Kerdas and Mengkundor displayed
+## Current documented saplings: photos 01-04
 
 Updated and source-checked: 17 December 2026. Each replacement has a source description explicitly using **sapling**, a species-level identification (including the common name jamun for *Syzygium cumini*), and separate botanical evidence of Malaysian native range. Meranti and Cengal are examples in the assignment, not mandated species.
 
@@ -37,7 +37,7 @@ The Wikimedia thumbnails retain the full source frames: Kerdas 960 x 1280, Java 
 | `ketapang-seedlings.jpg` | Ketapang, *Terminalia catappa*, young plants photographed at Kipahulu, Maui | Forest & Kim Starr | [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/) | [Commons](https://commons.wikimedia.org/wiki/File:Starr-040423-0318-Terminalia_catappa-seedlings-Kipahulu_HNP-Maui_(39456317240).jpg) |
 | `mangrove-nursery.jpg` | Mangrove nursery, categorized under *Rhizophora apiculata* on Commons; source description does not identify a location or independently state the species | Diana Wahyuni | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Pembibitan_Mangrove.jpg) |
 
-Meranti (01) and Ketapang (03) remain displayed, with species-level identification and native-range references. Their sources describe seedlings, so strict sapling-stage interpretation remains unresolved; that terminology alone does not establish assignment non-compliance. Danum Valley and Bakau are no longer displayed: the former identifies only a genus and the latter relies on category metadata for species identification. Their assets and attribution are retained for provenance.
+These four original photos are no longer displayed. Meranti and Ketapang have species-level identification and native-range references, but their sources describe seedlings. Danum Valley identifies only a genus, and Bakau relies on category metadata for species identification. Their assets and attribution are retained for provenance.
 
 Native distribution references:
 

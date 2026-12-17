@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#fafcf8">
-    <meta name="description" content="Eight moments of growth: young trees native to Malaysia and past student tree planting activities, with photo credits.">
+    <meta name="description" content="Eight moments of growth: saplings of trees native to Malaysia and past student tree planting activities, with photo credits.">
     <title>Gallery | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/landing.css?v=25">
@@ -34,16 +34,16 @@
             <div class="gallery-heading"><h2 id="native-title">Native beginnings.</h2><span>01 &mdash; 04</span></div>
             <div class="gallery-grid">
                 <figure class="gallery-card">
-                    <a class="gallery-photo" href="assets/images/gallery/shorea-leprosula.jpg" aria-label="View full photograph: Meranti tembaga nursery"><img src="assets/images/gallery/shorea-leprosula.jpg" alt="Young Shorea leprosula trees growing in individual nursery bags" width="960" height="720" decoding="async"></a>
-                    <figcaption><span class="photo-number" aria-hidden="true">01</span>Meranti tembaga, ready to grow.</figcaption>
+                    <a class="gallery-photo" href="assets/images/gallery/syzygium-cumini-saplings.jpg" aria-label="View full photograph: Java plum saplings"><img src="assets/images/gallery/syzygium-cumini-saplings.jpg" alt="Syzygium cumini saplings with green leaves growing in nursery bags" width="960" height="720" decoding="async"></a>
+                    <figcaption><span class="photo-number" aria-hidden="true">01</span>Java plum saplings, ready to grow.</figcaption>
                 </figure>
                 <figure class="gallery-card">
                     <a class="gallery-photo" href="assets/images/gallery/kerdas-sapling.jpg" aria-label="View full photograph: Kerdas sapling"><img src="assets/images/gallery/kerdas-sapling.jpg" alt="Young Archidendron bubalinum sapling with broad leaves and a slender trunk" width="960" height="1280" decoding="async" loading="lazy"></a>
                     <figcaption><span class="photo-number" aria-hidden="true">02</span>Kerdas sapling, taking root.</figcaption>
                 </figure>
                 <figure class="gallery-card">
-                    <a class="gallery-photo" href="assets/images/gallery/ketapang-seedlings.jpg" aria-label="View full photograph: Ketapang seedlings"><img src="assets/images/gallery/ketapang-seedlings.jpg" alt="A cluster of young Terminalia catappa trees with broad green leaves" width="960" height="720" decoding="async" loading="lazy"></a>
-                    <figcaption><span class="photo-number" aria-hidden="true">03</span>Ketapang's first green leaves.</figcaption>
+                    <a class="gallery-photo" href="assets/images/gallery/casuarina-equisetifolia-sapling.jpg" aria-label="View full photograph: Rhu sapling"><img src="assets/images/gallery/casuarina-equisetifolia-sapling.jpg" alt="Casuarina equisetifolia sapling with fine green branchlets in reddish soil" width="960" height="1325" decoding="async" loading="lazy"></a>
+                    <figcaption><span class="photo-number" aria-hidden="true">03</span>Rhu sapling, growing toward the sky.</figcaption>
                 </figure>
                 <figure class="gallery-card">
                     <a class="gallery-photo" href="assets/images/gallery/tetrameles-nudiflora-sapling.jpg" aria-label="View full photograph: Mengkundor sapling"><img src="assets/images/gallery/tetrameles-nudiflora-sapling.jpg" alt="Tetrameles nudiflora sapling with large leaves growing in a nursery bag" width="960" height="1280" decoding="async" loading="lazy"></a>
@@ -77,9 +77,9 @@
             <summary>Photo credits &amp; field notes</summary>
             <p>Reference photographs of native Malaysian trees and a past student green activity. Photos 05&ndash;08 show the Lower Umpqua Tree Plant in Oregon, not a UiTM event. Species shown are educational examples; planting choices depend on the site.</p>
             <ol>
-                <li><a href="https://commons.wikimedia.org/wiki/File:Shorea_leprosula_seedlings_in_nursery.jpg">Meranti tembaga nursery</a> &mdash; Ishak yassir. Samboja, Indonesia. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:A_image_of_jamun_saplings.JPG">Java plum saplings</a> (<i>Syzygium cumini</i>) &mdash; Thamizhpparithi Maari. Salem, India. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Sapling_bubalinum.jpg">Kerdas sapling</a> (<i>Archidendron bubalinum</i>) &mdash; Monarchatto. <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
-                <li><a href="https://commons.wikimedia.org/wiki/File:Starr-040423-0318-Terminalia_catappa-seedlings-Kipahulu_HNP-Maui_(39456317240).jpg">Ketapang seedlings</a> &mdash; Forest &amp; Kim Starr. Maui, Hawaii. <a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a>.</li>
+                <li><a href="https://commons.wikimedia.org/wiki/File:Sapling_of_Casuarina_equisetifolia.jpg">Rhu sapling</a> (<i>Casuarina equisetifolia</i>) &mdash; Vtbijoy. <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:AD_Tetrameles_nudiflora_Sapling_(1).jpg">Mengkundor sapling</a> (<i>Tetrameles nudiflora</i>) &mdash; Aparajita Datta. Seijosa, India. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(39451283050).jpg">Finding planting spots</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(39451277920).jpg">Student planting team</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
@@ -87,7 +87,8 @@
                 <li><a href="https://commons.wikimedia.org/wiki/File:Students_plant_Doug_fir_seedlings_in_southwest_Oregon_(40546401244).jpg">Planting together</a> &mdash; Megan Harper / BLM Oregon &amp; Washington. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
             </ol>
             <p>Images are resized and compressed for this site, with crops applied in the grid. Photo derivatives retain their listed licences. Select a photo to view its full frame.</p>
-            <p>Native-range references: <a href="https://powo.science.kew.org/taxon/77298395-1">Meranti tembaga</a>, <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:475039-1">Kerdas</a>, <a href="https://www.mybis.gov.my/art/785">Ketapang</a>, <a href="https://www.mybis.gov.my/pb/4">Mengkundor</a>. Native range describes the species, not where each photograph was taken.</p>
+            <p>Native-range references: <a href="https://www.nparks.gov.sg/FloraFaunaWeb/Flora/3/1/3158">Java plum</a>, <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:475039-1">Kerdas</a>, <a href="https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:159856-1">Rhu</a>, <a href="https://www.mybis.gov.my/pb/4">Mengkundor</a>. Native range describes the species, not where each photograph was taken.</p>
+            <p>Sapling labels follow the linked source descriptions. The Rhu source also has a seedlings category; its title and description identify it as a sapling.</p>
         </details>
         <aside class="page-next"><div><p class="eyebrow">YOUR TURN TO GROW</p><h2>Be part of the next chapter.</h2></div><div class="page-next-actions"><a class="text-link" href="<%= request.getContextPath() %>/activities">Plan your planting day <span aria-hidden="true">↗</span></a><button class="button button-primary" type="button" data-register>Register as Volunteer</button></div></aside>
     </main>
