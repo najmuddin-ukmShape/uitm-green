@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="false" %>
+<%@ page import="my.edu.uitm.greencampus.web.Html" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +11,7 @@
     <link rel="icon" href="<%= request.getContextPath() %>/assets/images/leaf.svg" type="image/svg+xml">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/landing.css?v=22">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/login.css?v=3">
-    <script src="<%= request.getContextPath() %>/assets/js/login.js?v=2" defer></script>
+    <script src="<%= request.getContextPath() %>/assets/js/login.js?v=3" defer></script>
 </head>
 <body class="login-page">
     <a class="skip-link" href="#login-main">Skip to sign in</a>
@@ -37,7 +38,8 @@
                 <p class="eyebrow">ADMIN PORTAL</p>
                 <h1 id="login-title">Admin sign in</h1>
                 <p class="login-introduction">Enter your organiser account details.</p>
-                <form id="admin-login-form" method="post" action="<%= request.getContextPath() %>/login" aria-describedby="login-preview-note">
+                <form id="admin-login-form" method="post" action="<%= request.getContextPath() %>/login">
+                    <input type="hidden" name="csrfToken" value="${csrfToken}">
                     <div class="form-grid login-fields">
                         <div class="login-field">
                             <label for="admin-username">Username</label>
@@ -46,7 +48,7 @@
                         <div class="login-field">
                             <label for="admin-password">Password</label>
                             <div class="login-password-wrap">
-                                <input id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+                                <input id="admin-password" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="Your password" required>
                                 <button class="login-password-toggle" type="button" aria-controls="admin-password" aria-label="Show password" aria-pressed="false" hidden>
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                                         <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
@@ -57,10 +59,12 @@
                             </div>
                         </div>
                     </div>
-                    <button class="button button-primary login-submit" type="submit" disabled>Sign in <span aria-hidden="true">&rarr;</span></button>
-                    <p class="login-feedback" id="login-feedback" role="status" hidden></p>
-                    <p class="login-preview-note" id="login-preview-note"><strong>Interface preview</strong> Sign-in is not connected yet. Use sample details to try the form.</p>
-                    <noscript><p class="login-noscript">Enable JavaScript to try this login preview.</p></noscript>
+                    <button class="button button-primary login-submit" type="submit">Sign in <span aria-hidden="true">&rarr;</span></button>
+                    <% if (request.getAttribute("loginError") != null) { %>
+                    <p class="login-feedback" id="login-feedback" role="alert"><%= Html.escape(request.getAttribute("loginError")) %></p>
+                    <% } else if ("1".equals(request.getParameter("loggedOut"))) { %>
+                    <p class="login-feedback" id="login-feedback" role="status">You have been signed out.</p>
+                    <% } %>
                 </form>
                 <p class="login-access-note">For FSKM programme administrators.</p>
             </div>

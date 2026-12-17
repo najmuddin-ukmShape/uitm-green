@@ -50,17 +50,46 @@
     };
     phone.addEventListener('input', validatePhone);
     phone.addEventListener('invalid', validatePhone);
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
+        if (form.getAttribute('aria-busy') === 'true') return;
         validatePhone();
         if (!phone.checkValidity()) { phone.reportValidity(); return; }
         const name = form.elements.fullName;
         if (!name.value.trim()) { name.setCustomValidity('Please enter your full name.'); name.reportValidity(); return; }
-        feedback.textContent = 'Your details pass the preview checks. Registration is not open yet, and no details have been sent or saved.';
+        if (!form.reportValidity()) return;
+        const body = new URLSearchParams(new FormData(form));
+        const controls = Array.from(form.elements);
+        controls.forEach(control => { control.disabled = true; });
+        form.setAttribute('aria-busy', 'true');
+        feedback.dataset.state = 'pending';
+        feedback.textContent = 'Saving your registration...';
         feedback.hidden = false;
+        try {
+            const response = await fetch(form.action, {
+                method:'POST',
+                credentials:'same-origin',
+                headers:{ Accept:'application/json' },
+                body
+            });
+            const result = await response.json();
+            if (response.ok) form.reset();
+            feedback.dataset.state = response.ok ? 'success' : 'error';
+            feedback.textContent = result.message;
+            feedback.hidden = false;
+            Object.entries(result.errors || {}).forEach(([field, message]) => {
+                form.elements.namedItem(field)?.setCustomValidity(message);
+            });
+        } catch (error) {
+            feedback.dataset.state = 'error';
+            feedback.textContent = 'Could not confirm your registration. Check your connection and try again; a saved registration will be detected as a duplicate.';
+        } finally {
+            controls.forEach(control => { control.disabled = false; });
+            form.removeAttribute('aria-busy');
+        }
     });
-    form.addEventListener('input', () => { form.elements.fullName.setCustomValidity(''); feedback.hidden = true; });
-    form.addEventListener('reset', () => { form.elements.fullName.setCustomValidity(''); phone.setCustomValidity(''); feedback.hidden = true; });
+    form.addEventListener('input', event => { event.target.setCustomValidity?.(''); feedback.hidden = true; });
+    form.addEventListener('reset', () => { Array.from(form.elements).forEach(control => control.setCustomValidity?.('')); feedback.hidden = true; });
 
     // Animate only visible content; the page stays readable without JavaScript.
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

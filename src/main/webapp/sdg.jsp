@@ -9,9 +9,9 @@
     <meta name="description" content="Discover how native trees support SDG 15 and SDG 13, from restoring biodiversity to cooling UiTM's campus.">
     <title>SDG &amp; Awareness | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=18">
+    <link rel="stylesheet" href="assets/css/landing.css?v=23">
     <link rel="stylesheet" href="assets/css/pages.css?v=4">
-    <script src="assets/js/landing.js?v=6" defer></script>
+    <script src="assets/js/landing.js?v=9" defer></script>
 </head>
 <body class="inner-page awareness-page">
 <a class="skip-link" href="#main">Skip to content</a>

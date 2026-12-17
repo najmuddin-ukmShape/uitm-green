@@ -8,7 +8,7 @@ The assignment PDF was read before implementation. This milestone replaces the s
 - Shared page navigation, mobile menu, skip link, reduced-motion support and footer across Home, SDG & Awareness, Gallery, Activities & Guidelines, and Meet the Developer.
 - Staggered hero entrances, gentle floating-island motion, scroll reveals and animated button arrows. Reduced-motion preferences disable animations. Ambient motion pauses when the hero is offscreen, the tab is hidden or the registration dialog is open. The visible motion control was removed at the user's request.
 - Programme overview, organizer, venue rationale and the assignment-supplied Google Maps location opening in a new tab on Home. An Amphitheatre photograph beside the venue text is labelled Rhythmba 2024 and credited to UiTM NewsHub. Home keeps only a concise event preview; SDG goals, event steps and the bring-along list live on their dedicated pages.
-- Native registration dialog with six required fields, student-email validation, Clear action and explicit preview feedback. No form data is transmitted or stored.
+- Native registration dialog with six required fields, student-email validation and Clear action. It now posts to a CSRF-protected Servlet, validates all fields server-side and saves to MySQL, with success/duplicate/error feedback.
 - User-requested dummy event schedule: 16 January 2027, 8:00 AM-12:00 PM MYT, labelled "Demo schedule".
 - Illustrated packing checklist for outdoor attire/closed-toe shoes, a refillable water bottle and sunscreen, with visible bullets and a stacked mobile layout.
 - Separate SDG page with two illustrated goal cards and four environmental benefits; separate Activities page with four illustrated steps and the packing list. Home links to these focused pages instead of repeating their full content.
@@ -21,11 +21,11 @@ The assignment PDF was read before implementation. This milestone replaces the s
 
 See `docs/requirements-audit.md` for the detailed requirement-by-requirement assessment against the assignment PDF.
 
-All five public pages now exist, including the requested demo schedule. MySQL schema and JDBC connection are implemented on port 3307; add the registration Servlet/DAO and protected administrator portal. Database setup is in `database/README.md`. The real venue photo, assignment Maps link and brief-based venue rationale are implemented; evidence is in `docs/venue-sources.md`. The opening hero remains decorative concept artwork, so the rubric's real-photo hero placement needs resolution. Gallery's current sources and identification limits are documented in `docs/gallery-images.md`.
+All five public pages, registration Servlet/DAO and protected administrator portal now exist, using MySQL on port 3307. Database/admin setup is in `database/README.md`. Final video/ZIP preparation remains. The real venue photo, assignment Maps link and brief-based venue rationale are implemented; evidence is in `docs/venue-sources.md`. The opening hero remains decorative concept artwork, so the rubric's real-photo hero placement needs resolution. Gallery's current sources and identification limits are documented in `docs/gallery-images.md`.
 
 ## Files and preview
 
-- Clean public routes: `/`, `/sdg`, `/activities`, `/gallery`, `/developer`; admin preview: `/login`. These are relative to the application's context path and map to JSP views in `WEB-INF/web.xml`. Navigation, breadcrumbs, cross-page fragments and login return links use context-aware clean URLs. Existing public `.jsp` URLs remain supported.
+- Clean public routes: `/`, `/sdg`, `/activities`, `/gallery`, `/developer`; registration: `POST /register`; admin: `/login`, `/admin/dashboard` and `POST /logout`. Routes are relative to the application's context path and configured in `WEB-INF/web.xml`. Existing public `.jsp` URLs remain supported.
 - Pages: `src/main/webapp/index.jsp`, `src/main/webapp/sdg.jsp`, `src/main/webapp/activities.jsp`, `src/main/webapp/gallery.jsp`, `src/main/webapp/developer.jsp`
 - Shared fragments: `src/main/webapp/WEB-INF/includes/*.jspf` (each explicitly UTF-8)
 - Styles: `src/main/webapp/assets/css/landing.css`, `src/main/webapp/assets/css/pages.css`, `src/main/webapp/assets/css/developer.css`
@@ -35,7 +35,7 @@ All five public pages now exist, including the requested demo schedule. MySQL sc
 - Gallery photos: `src/main/webapp/assets/images/gallery/`; provenance: `docs/gallery-images.md`
 - Venue banner: `src/main/webapp/assets/images/amphitheatre-rhythmba-2024.jpeg`; provenance: `docs/venue-sources.md`
 
-Build with `mvn package`. The resulting `target/uitm-green-campus.war` can be deployed using the existing README instructions. The current development preview runs at `http://localhost:8080/uitm-green-campus/` using an isolated Tomcat base under `target/dev-tomcat`; it reads the JSP and assets directly from `src/main/webapp`. This temporary development instance does not update the older WAR in the shared Tomcat installation. Do not run `mvn clean` while this preview is running because its Tomcat base is inside `target`.
+Build with `mvn package`. The resulting `target/uitm-green-campus.war` can be deployed using the existing README instructions. Development runs at `http://localhost:8080/uitm-green-campus/` with an isolated Tomcat base under `target/dev-tomcat`; it now serves the built application in `target/uitm-green-campus` so compiled Servlets and dependency JARs are available. Set database environment variables and run `scripts/Start-Dev.ps1`. Stop, rebuild and restart after source changes. Do not run `mvn clean` while this server is running.
 
 Typography uses Google Fonts (Manrope and DM Sans), with Segoe UI and sans-serif fallbacks if unavailable. All imagery is local.
 
@@ -74,12 +74,12 @@ Typography uses Google Fonts (Manrope and DM Sans), with Segoe UI and sans-serif
 - Verified eight widths (320-1920px), image decoding, keyboard focus, seven one-time reveal animations, runtime reduced-motion cancellation, hover zoom, no-JavaScript readability and the Home registration dialog. Desktop/mobile screenshots inspected; JavaScript syntax and Maven WAR packaging pass.
 - Follow-up replaced hover zoom and the photo's reverse-scale entrance with automatic zoom-in. Verified 100%, 103% and 106% timeline positions at 390px and 1440px, fixed-frame geometry, offscreen/dialog pause and resume, and runtime reduced-motion cancellation. JavaScript syntax and Maven packaging pass.
 
-## Admin login preview
+## Admin portal (connected)
 
-- Application route `/login` maps through `WEB-INF/web.xml` to `WEB-INF/views/admin/login.jsp`. Preview URL: `http://localhost:8080/uitm-green-campus/login`.
-- Green split-panel layout with username/password fields, accessible password visibility control, required-field validation and explicit preview feedback. Assets: `assets/css/login.css` and `assets/js/login.js`.
-- Public navigation has no admin button. Submission stays in the browser; database authentication and session protection remain pending. Without JavaScript, the preview submit button stays disabled.
-- Verified HTTP 200, eight responsive widths (320-1920px), blank/required validation, keyboard password toggle, feedback clearing, no submission requests or session cookies, no-JavaScript fallback and Home navigation. Direct access to the JSP under `WEB-INF` returns 404. JavaScript syntax and Maven packaging pass.
+- `/login` now maps to `LoginServlet`, which renders the protected JSP and verifies database credentials using bcrypt. Accessible password visibility and the green split-panel design are retained. Login works without JavaScript.
+- Public navigation has no admin button. Session IDs rotate on login; `/admin/*` requires an active authenticated admin. POST logout invalidates the session. CSRF and rate limiting protect login; cookies are HttpOnly/SameSite=Lax.
+- `/admin/dashboard` presents MySQL registrations in a matching green layout with counts, local jQuery DataTables, search, multi-column sorting, program/size filters and pagination. Times are shown in MYT; all stored values are escaped.
+- Live JDBC/HTTP tests and browser flows pass, including registration, duplicates, session rotation, deactivation, logout, no-JavaScript login and dashboard responsiveness. Setup and local credentials: `database/README.md`.
 
 ## Generated asset provenance
 

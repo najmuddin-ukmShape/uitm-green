@@ -4,7 +4,6 @@
     const username = form.elements.username;
     const password = form.elements.password;
     const toggle = form.querySelector('.login-password-toggle');
-    const feedback = document.getElementById('login-feedback');
 
     toggle.addEventListener('click', () => {
         const show = password.type === 'password';
@@ -14,18 +13,14 @@
     });
 
     form.addEventListener('submit', event => {
-        event.preventDefault();
         username.setCustomValidity(username.value.trim() ? '' : 'Enter your username.');
-        if (!form.reportValidity()) return;
-        feedback.textContent = 'Preview checked. Administrator authentication is not available yet; no details were sent or saved.';
-        feedback.hidden = false;
+        if (!form.reportValidity()) { event.preventDefault(); return; }
+        form.querySelector('[type="submit"]').disabled = true;
     });
     form.addEventListener('input', () => {
         username.setCustomValidity('');
-        feedback.hidden = true;
     });
 
-    // Enable the preview only after its non-submitting handler is attached.
     toggle.hidden = false;
-    form.querySelector('[type="submit"]').disabled = false;
+    window.addEventListener('pageshow', () => { form.querySelector('[type="submit"]').disabled = false; });
 })();

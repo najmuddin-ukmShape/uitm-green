@@ -6,16 +6,16 @@ Source: `CSC584 INDIVIDUAL ASSIGNMENT SEP 2026-FEB 2027.docx.pdf`, Detailed Requ
 
 ## Verdict
 
-**Partially implemented; not assignment-complete.** Five public JSP pages now exist: Home, SDG & Awareness, Activities & Guidelines, Gallery, and Meet the Developer. They share navigation, footer and a client-side registration preview. The Developer page now includes the supplied personal portrait; backend/admin features remain missing. A successful WAR build does not establish functional registration, database processing or administrator access.
+**Core public and backend flows implemented; submission not complete.** Five public JSP pages share navigation, footer and database-backed registration. Servlet/JDBC persistence, server validation, bcrypt login, protected DataTables dashboard and logout pass live MySQL/Tomcat tests. Gallery identification and real-photo hero placement notes below remain; video walkthrough and submission ZIP are pending.
 
 ## Evidence inspected
 
 - `src/main/webapp/index.jsp`, `sdg.jsp`, `activities.jsp`, `gallery.jsp`, `developer.jsp`: five authored public pages. Shared content, navigation, footer and registration fragments live under `WEB-INF/includes`.
-- `src/main/webapp/assets/js/landing.js`: opens the dialog, validates the name, cancels submission with `preventDefault()`, and explicitly reports that nothing is sent or saved.
+- `src/main/webapp/assets/js/landing.js`: validates the dialog and posts URL-encoded fields/CSRF to `/register`; reports persisted success, validation errors, duplicates or temporary failures.
 - `src/main/webapp/assets/css/landing.css`: responsive layouts and animation rules.
-- `src/main/webapp/WEB-INF/web.xml`: clean public routes and `/login` map to JSP views; no registration servlet or session protection.
+- `src/main/webapp/WEB-INF/web.xml`: clean public routes, Servlet mappings and an authentication filter protecting `/admin/*`; HttpOnly cookies, cookie-only session tracking and 30-minute idle timeout.
 - `pom.xml`: WAR build with JUnit and MySQL Connector/J. `DatabaseConnection` reads development defaults (port 3307) and environment credentials; six opt-in JDBC integration tests pass.
-- `database/uitm_green_campus.sql` and matching DBML define the implemented database. Admin login remains a preview; no authenticated dashboard or submission video/ZIP exists. Tomcat-generated JSP Java files are compiled JSP output, not the required registration Servlet.
+- `database/uitm_green_campus.sql` and matching DBML define the implemented database. Authored Servlets and DAOs in `src/main/java` implement registration, login, dashboard and logout. No submission video/ZIP exists yet.
 
 ## Part 1: Public website
 
@@ -42,21 +42,21 @@ Source: `CSC584 INDIVIDUAL ASSIGNMENT SEP 2026-FEB 2027.docx.pdf`, Detailed Requ
 
 | Requirement | Status | Current evidence / remaining work |
 | --- | --- | --- |
-| Six required fields | Present | Student ID, full name, program code, student email, contact number and T-shirt dropdown are in the preview form. |
-| All fields compulsory; invalid input blocked | Partial | HTML constraints and JavaScript provide client-side checks, including student-email domain and blank-name checks. The phone pattern now rejects `0--------` and requires 9-15 actual digits with an optional leading + and single spaces/hyphens between digits; regression tests cover valid formats, digit bounds and malformed values. No server-side submission validation exists. Validate all fields and allowed values again in the eventual Servlet. |
-| Java Servlet and JDBC PreparedStatement save to MySQL | Database foundation implemented | Schema and JDBC connection exist on MySQL port 3307; integration tests verify PreparedStatement inserts/reads. Registration Servlet/DAO is still missing, and browser submission remains a preview. |
-| Automatic database timestamp | Implemented in schema | `volunteers.registered_at` uses `DEFAULT CURRENT_TIMESTAMP`, verified with JDBC. Public registration is not yet connected. |
-| Clear registration success message | Missing | Feedback only confirms preview checks. It is not a successful saved registration. |
+| Six required fields | Present | Student ID, full name, program code, student email, contact number and T-shirt dropdown are in the live form. |
+| All fields compulsory; invalid input blocked | Implemented | `Registration` validates all six fields independently of browser checks, normalizes program/email values and enforces lengths, exact student-email domain, phone digit/format rules and allowed sizes. CSRF, duplicate IDs/emails and malformed input are rejected with clear feedback. |
+| Java Servlet and JDBC PreparedStatement save to MySQL | Implemented | `RegistrationServlet` and `VolunteerDao` persist all fields on MySQL port 3307. Live HTTP/JDBC and browser tests verify stored records. |
+| Automatic database timestamp | Implemented | `volunteers.registered_at` uses `DEFAULT CURRENT_TIMESTAMP`, verified after real form submission; dashboard formats UTC data in MYT. |
+| Clear registration success message | Implemented | Dialog reports success only after the database insert succeeds and resets visible fields. Duplicate/error responses retain entered data. |
 | Clear button empties inputs | Present | Native reset empties the form, restores the dropdown placeholder and clears feedback/validation state. |
 
 ## Part 3: Admin portal
 
 | Requirement | Status | Remaining work |
 | --- | --- | --- |
-| Secure admin login checked against database | Interface only | `/login` provides a responsive username/password preview with validation and password visibility control. Database-backed verification remains unimplemented; preview submits no credentials and creates no session. |
-| HttpSession protection and immediate redirect for unauthenticated dashboard access | Missing | Implement session creation and access enforcement on protected routes. |
-| jQuery DataTables showing registered volunteers | Missing | Implement database retrieval and dashboard with live search, sorting, filtering and pagination. |
-| Logout ends session and returns to login | Missing | Implement session invalidation and redirect. |
+| Secure admin login checked against database | Implemented | `/login` checks a PreparedStatement lookup and bcrypt cost-12 hash, rejects inactive accounts, rotates the session ID, protects POST with CSRF and limits attempts per client IP. |
+| HttpSession protection and immediate redirect for unauthenticated dashboard access | Implemented | `AdminFilter` redirects anonymous requests to `/login` and rechecks active account status. Session expiration is 30 minutes; dynamic responses are no-store. |
+| jQuery DataTables showing registered volunteers | Implemented | Styled dashboard renders escaped records with live search, multi-column sorting, program/size filters, page length and numbered pagination. Dependencies are served locally. |
+| Logout ends session and returns to login | Implemented | CSRF-protected POST invalidates the session and redirects to login. Subsequent protected requests are rejected. |
 
 ## Submission
 
@@ -87,9 +87,9 @@ The PDF requires a Week 14 UFUTURE ZIP containing source code, SQL file and vide
 ## Recommended completion order
 
 1. Resolve the rubric's real-photo hero placement interpretation and remaining Gallery identification evidence. Demo date/time is implemented; confirm organiser details before a real event launch.
-2. Implement registration Servlet, server validation, JDBC PreparedStatement persistence, database timestamp and real success feedback.
-3. Implement database-backed admin login, session protection, DataTables dashboard and logout.
-4. Verify complete registration/admin flows, image counts and gallery caption lengths; prepare SQL export, source ZIP and walkthrough.
+2. Confirm event details if replacing the labelled demo schedule for a real programme.
+3. Prepare the video walkthrough demonstrating the implemented registration/admin flows.
+4. Package source, SQL and walkthrough; exclude local credentials and real volunteer records.
 
 This is a source-and-local-browser assessment, not a lecturer's grade. No external database or separately maintained submission files were inspected.
 
@@ -102,10 +102,18 @@ This is a source-and-local-browser assessment, not a lecturer's grade. No extern
 - Verified identical navigation links/footer, active-page state, unique IDs, 19 local fragment targets and five mobile menus. Nine registration-dialog flows passed (desktop on all pages, mobile on the four pages with a page registration CTA; Developer's narrow-screen header button is hidden).
 - Verified two illustrated SDG cards, four benefits, four illustrated event steps, three packing items, eight gallery photos with captions under ten words, and the developer portrait/details/contact links.
 - Desktop/mobile banner and rationale screenshots inspected. `mvn -o package` passed; Maven reports no Java tests.
-- Subsequent updates added the requested demo schedule and trialled four alternative sapling photos. The user then requested the original photos/design, now restored with matching credits. Real-photo hero placement remains an interpretation issue; registration/database/admin functionality remains unfinished.
+- Subsequent updates added the requested demo schedule and trialled four alternative sapling photos. The user then requested the original photos/design, now restored with matching credits. Backend functionality has since been connected; current evidence follows.
 
 ### Alternative sapling verification (before original-photo restoration)
 
 - Replaced all four plant photos; checked explicit sapling descriptions, species identification, reuse licences and separate Malaysian native-range references. Updated scientific-name captions, alt text and eight source credits.
 - Chrome checks passed at 320, 390, 768, 1100, 1440 and 1920px: exactly eight images, four native-sapling photos, correct intrinsic dimensions, captions under ten words, expandable credits, eight working full-frame image links, no horizontal overflow or JavaScript errors.
 - Desktop/mobile crops and captions visually inspected. `mvn -o package` passed; Maven reports no Java tests.
+
+## Connected backend verification (17 December 2026)
+
+- All 16 Java tests pass with schema and HTTP integration enabled against MySQL 8.0.30 on port 3307 and Tomcat 10.1.62. Tests cover field validation, bcrypt limits, throttling, escaped output, database constraints/timestamps, CSRF, successful persistence, duplicate feedback, session rotation, inactive accounts and logout protection.
+- Browser verification exercises real dialog submission/reset, duplicate response, password toggle/login, 13 records across DataTables pages, search, combined program/size filters, multi-column sorting and logout. Login also works without JavaScript.
+- Dashboard widths 320, 390, 768 and 1440px pass without document overflow or JavaScript exceptions; desktop/mobile screenshots inspected. Two existing contact-validation regression tests pass.
+- Synthetic records are removed after verification. Development admin credentials are generated locally and stored in ignored `tmp/admin-credentials.json`, not source control. Runtime setup: `database/README.md`; contract: `docs/http-contract.md`.
+- An isolated Tomcat instance with an unreachable database returned safe HTTP 503 responses for registration and login, without SQL/connection details. The normal MySQL service was not stopped. All six public/login routes also passed 12 mobile/desktop layout checks.

@@ -9,9 +9,9 @@
     <meta name="description" content="Eight moments of growth: native Malaysian tree seedlings and past student tree planting activities, with photo credits.">
     <title>Gallery | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=18">
+    <link rel="stylesheet" href="assets/css/landing.css?v=23">
     <link rel="stylesheet" href="assets/css/pages.css?v=4">
-    <script src="assets/js/landing.js?v=6" defer></script>
+    <script src="assets/js/landing.js?v=9" defer></script>
 </head>
 <body class="inner-page gallery-page">
 <a class="skip-link" href="#main">Skip to content</a>

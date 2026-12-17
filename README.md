@@ -6,7 +6,7 @@
 **Event venue:** Amphitheatre, UiTM Shah Alam  
 **Submission:** Week 14, via UiTM UFUTURE (exact date to be confirmed)
 
-> **Project status (17 December 2026):** Five public JSP pages share navigation, footer and registration preview. Home includes a credited Amphitheatre venue photo, the assignment's exact Maps link, venue rationale and a labelled demo schedule. Gallery restores the original four nursery photos and short captions alongside four credited student-activity photos; identification limits are recorded in the gallery sources. MySQL schema and JDBC connection are implemented and verified on port **3307**. Registration and admin login remain UI previews; submission persistence, authentication and dashboard remain pending. The rubric's real-photo hero placement still needs resolution. See [database setup](database/README.md), [implementation notes](docs/landing-page.md), [gallery sources](docs/gallery-images.md), [venue sources](docs/venue-sources.md) and [requirements audit](docs/requirements-audit.md).
+> **Project status (17 December 2026):** Five public JSP pages share navigation, footer and a working volunteer registration form. Registration saves to MySQL on port **3307** with server validation and automatic timestamps. Database-backed admin login, session protection, DataTables dashboard and logout are connected. Home uses a labelled demo schedule; gallery identification and real-photo hero placement notes remain in the requirements audit. See [database setup and admin access](database/README.md), [HTTP contract](docs/http-contract.md), [implementation notes](docs/landing-page.md) and [requirements audit](docs/requirements-audit.md). Video walkthrough and submission ZIP remain pending.
 
 ## 1. Project overview
 
@@ -70,7 +70,7 @@ Requirements:
 
 ### 2.3 Administrator portal
 
-Current preview: [Admin login](http://localhost:8080/uitm-green-campus/login), mapped to `/login` within the application. Includes username/password validation and password visibility control. This is an interface preview; credentials are not sent or saved, and database authentication is still pending.
+Current application: [Admin login](http://localhost:8080/uitm-green-campus/login), mapped to `/login`. Valid credentials are checked against stored bcrypt hashes and create an authenticated session for `/admin/dashboard`. Local development credentials are in ignored `tmp/admin-credentials.json`; see [provisioning instructions](database/README.md) for fresh databases. No admin link appears in public navigation.
 
 Public navigation uses clean URLs: `/`, `/sdg`, `/activities`, `/gallery`, and `/developer`. Routes are relative to the deployed application context (currently `http://localhost:8080/uitm-green-campus`). JSP files render these routes through `WEB-INF/web.xml`; existing public `.jsp` URLs remain supported.
 
@@ -335,22 +335,22 @@ uitm-green-campus/
 
 ## 9. Maven configuration to add next
 
-WAR packaging includes MySQL Connector/J and the JDBC connection helper. Servlet dependencies must still be added before implementing registration/authentication endpoints.
+WAR packaging includes the JDBC DAOs, registration/login/dashboard/logout Servlets and supporting libraries. Java 17+ is required; Servlet API 6.0 is provided by Tomcat 10.1.
 
-**Planned dependencies/configuration:**
+**Dependencies/configuration:**
 
 | Dependency or plugin | Why it is needed | Important detail |
 | --- | --- | --- |
 | `jakarta.servlet:jakarta.servlet-api` | Servlet classes and filters | Use a Tomcat 10.1-compatible Servlet **6.0** API with Maven scope `provided`. |
 | `com.mysql:mysql-connector-j` | JDBC driver for MySQL | Version `26.10.0` installed and tested against local MySQL 8.0.30. |
-| Maven Compiler Plugin | Compile Java source | Set `maven.compiler.release` (for example `21`) deliberately. |
-| JUnit | Automated testing | Six opt-in database integration tests; enable with `DB_INTEGRATION_TEST=true`. |
+| Maven Compiler Plugin | Compile Java source | `maven.compiler.release=17`. |
+| JUnit | Automated testing | Eight unit tests, six opt-in schema tests and two opt-in live HTTP tests. |
 
 Tomcat 10.1 expects **`jakarta.servlet.*`**, not legacy **`javax.servlet.*`** imports. Keep `pom.xml` aligned with the Servlet container rather than adding an unrelated Java web framework.
 
 ## 10. Database implementation
 
-Database `uitm_green_campus` has been created on Laragon MySQL at **127.0.0.1:3307**. Both tables are empty; no default administrator is seeded.
+Database `uitm_green_campus` has been created on Laragon MySQL at **127.0.0.1:3307**. A development admin has been provisioned with a generated password stored outside Git. The schema contains no fixed credentials or seed volunteers.
 
 - Schema: `database/uitm_green_campus.sql`.
 - dbdiagram.io source: `database/uitm_green_campus.dbml`.
@@ -362,14 +362,14 @@ Database `uitm_green_campus` has been created on Laragon MySQL at **127.0.0.1:33
 
 Set `DB_USER` and, when required, `DB_PASSWORD` in the environment of the process starting Tomcat. `DB_HOST`, `DB_PORT` and `DB_NAME` override bundled development defaults. The helper sets UTC session time; dashboard formatting should use `Asia/Kuala_Lumpur`.
 
-Six opt-in integration tests passed against port 3307, covering inserts/reads, timestamps, uniqueness, required fields and enum values. Test rows are rolled back. Registration submission, admin authentication and dashboard wiring remain pending.
+All 16 Java tests passed with database and live HTTP checks enabled. Browser checks cover submission, duplicate handling, login, dashboard filters/search/pagination/multi-column sorting, responsive layouts and logout. Synthetic test records are removed afterward. Start development with `./scripts/Start-Dev.ps1` after setting database credentials; this builds and serves the compiled application rather than the old source-only preview.
 
-## 11. Intended request and data flows
+## 11. Request and data flows
 
 ### Volunteer registration
 
 ```text
-Student opens register.jsp
+Student opens the shared registration dialog
     ↓
 Completes six required fields
     ↓
@@ -393,7 +393,7 @@ LoginServlet verifies database account + password hash
     ↓
 Valid login: create/rotate HttpSession
     ↓
-AuthenticationFilter checks protected requests
+AdminFilter checks protected requests and active account status
     ↓
 DashboardServlet loads volunteers through VolunteerDAO
     ↓
@@ -402,7 +402,7 @@ jQuery DataTables displays/searches/sorts/filters/paginates
 LogoutServlet invalidates session and redirects to login
 ```
 
-The admin login and dashboard should be implemented as genuinely protected server-side routes. Hiding a link in the UI is **not** sufficient security.
+The dashboard uses protected server-side routes, session rotation, HttpOnly/SameSite cookies and CSRF-protected login/logout forms. Hiding the admin link is not the access-control mechanism.
 
 ## 12. Development roadmap
 
@@ -412,15 +412,15 @@ The admin login and dashboard should be implemented as genuinely protected serve
 - [x] Generate the Maven Web Application project in VS Code.
 - [x] Build `target/uitm-green-campus.war` successfully.
 - [x] Deploy the starter app and verify the `Hello World!` JSP page.
-- [ ] Configure Servlet API, JDBC driver and compiler settings in `pom.xml`.
-- [ ] Create and test a working Java Servlet endpoint.
+- [x] Configure Servlet API, JDBC driver and compiler settings in `pom.xml`.
+- [x] Create and test working registration/admin Servlet endpoints.
 - [x] Create the MySQL database and test JDBC connectivity on port 3307.
-- [ ] Implement shared public navigation and footer.
+- [x] Implement shared public navigation and footer.
 - [ ] Implement the five public pages with all prescribed content/media counts.
-- [ ] Implement the volunteer registration form, validation, Servlet and database insert.
-- [ ] Implement secure admin login, session filter and logout.
-- [ ] Implement the volunteer dashboard using jQuery DataTables.
-- [ ] Add and execute meaningful tests, including security and failure scenarios.
+- [x] Implement the volunteer registration form, validation, Servlet and database insert.
+- [x] Implement secure admin login, session filter and logout.
+- [x] Implement the volunteer dashboard using jQuery DataTables.
+- [x] Add and execute meaningful tests, including validation, CSRF, duplicates and session protection.
 - [ ] Verify layout and accessibility on desktop and mobile.
 - [ ] Create the final SQL import and video walkthrough.
 - [ ] Package the required ZIP and submit to UFUTURE in Week 14.
@@ -439,28 +439,28 @@ The admin login and dashboard should be implemented as genuinely protected serve
 
 ### Registration and database
 
-- [ ] Empty or invalid required inputs are rejected.
-- [ ] Non-UiTM-student email domains are rejected.
-- [ ] Clear button resets every input.
-- [ ] Valid registration is saved through a Java Servlet and parameterized JDBC query.
-- [ ] Timestamp is created automatically.
-- [ ] Database errors do not expose private configuration or SQL details.
-- [ ] Duplicate registrations are handled if uniqueness rules are enabled.
+- [x] Empty or invalid required inputs are rejected.
+- [x] Non-UiTM-student email domains are rejected.
+- [x] Clear button resets every input.
+- [x] Valid registration is saved through a Java Servlet and parameterized JDBC query.
+- [x] Timestamp is created automatically.
+- [x] Database errors do not expose private configuration or SQL details (isolated database-unavailable checks passed).
+- [x] Duplicate registrations are handled if uniqueness rules are enabled.
 
 ### Admin portal
 
-- [ ] Valid admin credentials work; invalid credentials fail safely.
-- [ ] Admin passwords are verified against hashes in the database.
-- [ ] Direct unauthenticated navigation to dashboard URLs redirects to login.
+- [x] Valid admin credentials work; invalid credentials fail safely.
+- [x] Admin passwords are verified against hashes in the database.
+- [x] Direct unauthenticated navigation to dashboard URLs redirects to login.
 - [ ] Session invalidation on logout blocks further access, including using the Back button and refreshing protected routes.
-- [ ] jQuery DataTables supports searching, sorting, filtering and pagination.
-- [ ] Volunteer data is displayed accurately and safely escaped.
+- [x] jQuery DataTables supports searching, sorting, filtering and pagination.
+- [x] Volunteer data is displayed accurately and safely escaped.
 
 ### Build and submission
 
 - [ ] `mvn clean package` succeeds on a clean project checkout.
-- [ ] The WAR runs on Tomcat 10.1.
-- [ ] Database SQL file imports into a fresh MySQL database.
+- [x] The WAR runs on Tomcat 10.1.
+- [x] Database SQL file imports into a fresh MySQL database.
 - [ ] README describes setup, configuration, running and troubleshooting accurately.
 - [ ] Video demonstrates public pages, registration, database insertion, admin login, protected dashboard features and logout; explain key code paths.
 - [ ] Submission ZIP contains the source project, SQL and video walkthrough.
@@ -565,4 +565,4 @@ This project folder is inside a directory named `GitHub`, but publishing is opti
 
 ---
 
-**Next implementation milestone:** Add the Servlet API, implement server-side registration validation and a JDBC DAO using the existing connection helper, then connect the form and verify it in Tomcat.
+**Next milestone:** Resolve remaining public-content evidence notes, prepare the video walkthrough and package the source/SQL/video submission ZIP. Exclude `tmp/`, local credentials and real volunteer records.

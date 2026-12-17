@@ -1,12 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app
-    version="4.0"
-    xmlns="http://xmlns.jcp.org/xml/ns/javaee"
-    xmlns:javaee="http://xmlns.jcp.org/xml/ns/javaee"
-    xmlns:xml="http://www.w3.org/XML/1998/namespace"
+    version="6.0"
+    xmlns="https://jakarta.ee/xml/ns/jakartaee"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
-  <display-name>Archetype Created Web Application</display-name>
+    xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+  <display-name>UiTM Green Campus</display-name>
+  <listener>
+    <listener-class>my.edu.uitm.greencampus.web.ApplicationLifecycle</listener-class>
+  </listener>
+  <filter>
+    <filter-name>application</filter-name>
+    <filter-class>my.edu.uitm.greencampus.web.ApplicationFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>application</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <filter>
+    <filter-name>admin-authentication</filter-name>
+    <filter-class>my.edu.uitm.greencampus.web.AdminFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>admin-authentication</filter-name>
+    <url-pattern>/admin/*</url-pattern>
+  </filter-mapping>
   <servlet>
     <servlet-name>home-page</servlet-name>
     <jsp-file>/index.jsp</jsp-file>
@@ -49,11 +66,42 @@
     <url-pattern>/developer</url-pattern>
   </servlet-mapping>
   <servlet>
-    <servlet-name>admin-login-page</servlet-name>
-    <jsp-file>/WEB-INF/views/admin/login.jsp</jsp-file>
+    <servlet-name>admin-login</servlet-name>
+    <servlet-class>my.edu.uitm.greencampus.web.LoginServlet</servlet-class>
   </servlet>
   <servlet-mapping>
-    <servlet-name>admin-login-page</servlet-name>
+    <servlet-name>admin-login</servlet-name>
     <url-pattern>/login</url-pattern>
   </servlet-mapping>
+  <servlet>
+    <servlet-name>registration</servlet-name>
+    <servlet-class>my.edu.uitm.greencampus.web.RegistrationServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>registration</servlet-name>
+    <url-pattern>/register</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>dashboard</servlet-name>
+    <servlet-class>my.edu.uitm.greencampus.web.DashboardServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>dashboard</servlet-name>
+    <url-pattern>/admin/dashboard</url-pattern>
+  </servlet-mapping>
+  <servlet>
+    <servlet-name>logout</servlet-name>
+    <servlet-class>my.edu.uitm.greencampus.web.LogoutServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>logout</servlet-name>
+    <url-pattern>/logout</url-pattern>
+  </servlet-mapping>
+  <session-config>
+    <session-timeout>30</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
 </web-app>

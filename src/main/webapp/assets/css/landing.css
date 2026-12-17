@@ -25,6 +25,10 @@ html {
     overscroll-behavior-y:none;
 }
 
+.form-feedback[data-state="error"] { color:#8e372c; background:#fff0eb; }
+.form-feedback[data-state="success"] { color:#246b3b; }
+.form-actions button:disabled { opacity:.6; cursor:wait; }
+
 body {
     margin:0;
     background:var(--paper);
