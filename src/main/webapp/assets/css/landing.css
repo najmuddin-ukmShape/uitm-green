@@ -1853,7 +1853,7 @@ h2 em {
     letter-spacing:1.5px;
 }
 
-/* Native modal keeps keyboard focus inside the registration preview. */
+/* Native modal keeps keyboard focus inside the registration form. */
 .registration-dialog {
     border:0;
     border-radius:24px;
@@ -1921,7 +1921,7 @@ h2 em {
     gap:8px;
 }
 
-.form-grid input,.form-grid select {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select {
     appearance:none;
     border:1px solid #dce1da;
     border-radius:7px;
@@ -1939,12 +1939,12 @@ h2 em {
     transition:border-color .15s,box-shadow .15s;
 }
 
-.form-grid input::placeholder {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input::placeholder {
     color:#737c72;
     opacity:1;
 }
 
-.form-grid select {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select {
     padding-right:36px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23737c72' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 9 4-4 4 4m-8 6 4 4 4-4'/%3E%3C/svg%3E");
     background-repeat:no-repeat;
@@ -1952,34 +1952,34 @@ h2 em {
     cursor:pointer;
 }
 
-.form-grid select:required:invalid {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:required:invalid {
     color:#737c72;
 }
 
-.form-grid select option {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option {
     color:var(--ink);
     font-weight:400;
 }
 
-.form-grid input:hover,.form-grid select:hover {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:hover,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:hover {
     border-color:#b8c5b4;
 }
 
-.form-grid input:focus-visible,.form-grid select:focus-visible {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:focus-visible,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:focus-visible {
     border-color:#71966a;
     outline:none;
     box-shadow:0 0 0 3px #71966a30;
 }
 
-.form-grid input:user-invalid,.form-grid select:user-invalid {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:user-invalid,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:user-invalid {
     border-color:#ba4c40;
 }
 
-.form-grid input:user-invalid:focus-visible,.form-grid select:user-invalid:focus-visible {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:user-invalid:focus-visible,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:user-invalid:focus-visible {
     box-shadow:0 0 0 3px #ba4c4026;
 }
 
-.form-grid input:disabled,.form-grid select:disabled {
+:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:disabled,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:disabled {
     opacity:.55;
     cursor:not-allowed;
     background-color:#f3f5f1;
@@ -1987,19 +1987,19 @@ h2 em {
 
 /* Style the native picker where supported; other browsers keep their native menu. */
 @supports (appearance:base-select) {
-    .form-grid select,.form-grid select::picker(select) {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select::picker(select) {
         appearance:base-select;
     }
 
-    .form-grid select {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select {
         align-items:center;
     }
 
-    .form-grid select::picker-icon {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select::picker-icon {
         display:none;
     }
 
-    .form-grid select::picker(select) {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select::picker(select) {
         margin-block:6px;
         padding:4px;
         border:1px solid #dce1da;
@@ -2011,7 +2011,7 @@ h2 em {
         font-size:13px;
     }
 
-    .form-grid select option {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option {
         min-height:34px;
         padding:7px 10px;
         gap:10px;
@@ -2020,15 +2020,15 @@ h2 em {
         outline:none;
     }
 
-    .form-grid select option:hover,.form-grid select option:focus-visible {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option:hover,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option:focus-visible {
         background:#edf3e7;
     }
 
-    .form-grid select option:checked {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option:checked {
         background:#f3f6ef;
     }
 
-    .form-grid select option::checkmark {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select option::checkmark {
         order:1;
         margin-left:auto;
         color:var(--green);
@@ -2036,7 +2036,7 @@ h2 em {
 }
 
 @media(forced-colors:active) {
-    .form-grid input:focus-visible,.form-grid select:focus-visible {
+    :is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) input:focus-visible,:is(.form-grid, .dashboard-filters, .dashboard-page div.dt-container) select:focus-visible {
         outline:2px solid Highlight;
     }
 }
@@ -2911,6 +2911,24 @@ h2 em {
     .art-caption {
         max-width:48%;
         text-align:right;
+    }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    .registration-dialog[open] { animation:registration-arrive .24s cubic-bezier(.22,1,.36,1) backwards; }
+    .registration-dialog[open]::backdrop { animation:registration-backdrop .24s ease-out backwards; }
+    .form-feedback[data-state="success"]:not([hidden]) { animation:registration-confirm .3s ease-out backwards; }
+    @keyframes registration-arrive {
+        from { opacity:.4; transform:translateY(10px) scale(.99); }
+        to { opacity:1; transform:none; }
+    }
+    @keyframes registration-backdrop {
+        from { opacity:0; }
+        to { opacity:1; }
+    }
+    @keyframes registration-confirm {
+        from { opacity:.5; transform:translateY(4px); }
+        to { opacity:1; transform:none; }
     }
 }
 

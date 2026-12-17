@@ -9,7 +9,7 @@
     <meta name="description" content="Meet Mohamad Najmuddin Mustafa, the student developer behind the UiTM Green Campus CSC584 project.">
     <title>Meet the Developer | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=23">
+    <link rel="stylesheet" href="assets/css/landing.css?v=25">
     <link rel="stylesheet" href="assets/css/pages.css?v=4">
     <link rel="stylesheet" href="assets/css/developer.css?v=5">
     <script src="assets/js/landing.js?v=9" defer></script>

@@ -13,38 +13,54 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Volunteer Dashboard | UiTM Green Campus</title>
     <link rel="icon" href="<%= request.getContextPath() %>/assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/landing.css?v=23">
     <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/vendor/datatables/dataTables.dataTables.min.css">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/dashboard.css?v=1">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/landing.css?v=25">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/dashboard.css?v=7">
     <script src="<%= request.getContextPath() %>/assets/vendor/jquery/jquery-3.7.1.min.js" defer></script>
     <script src="<%= request.getContextPath() %>/assets/vendor/datatables/dataTables.min.js" defer></script>
-    <script src="<%= request.getContextPath() %>/assets/js/dashboard.js?v=1" defer></script>
+    <script src="<%= request.getContextPath() %>/assets/js/dashboard.js?v=4" defer></script>
+    <script src="<%= request.getContextPath() %>/assets/js/admin-motion.js?v=1" defer></script>
 </head>
 <body class="dashboard-page">
 <a class="skip-link" href="#dashboard-main">Skip to volunteers</a>
 <header class="dashboard-header">
-    <a class="brand" href="<%= request.getContextPath() %>/"><span>Green Campus<small>FSKM / ORGANISER PORTAL</small></span></a>
+    <a class="brand" href="<%= request.getContextPath() %>/" aria-label="UiTM Green Campus home">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M32 7C12 4 5 13 8 25c3 12 23 13 25-1 1-6 0-12-1-17Z"/><path d="m14 17 12 13M19 22l1-8M24 27l7-1"/></svg></span>
+        <span>Green Campus<small>UNIVERSITI TEKNOLOGI MARA</small></span>
+    </a>
     <div class="dashboard-account"><span>Signed in as <strong><%= Html.escape(session.getAttribute("adminUsername")) %></strong></span>
         <form action="<%= request.getContextPath() %>/logout" method="post"><input type="hidden" name="csrfToken" value="${csrfToken}"><button class="button button-outline" type="submit">Sign out <span aria-hidden="true">&rarr;</span></button></form>
     </div>
 </header>
 <main class="dashboard-main" id="dashboard-main">
     <section class="dashboard-intro" aria-labelledby="dashboard-title">
-        <div><p class="eyebrow">THE PEOPLE BEHIND THE PLANTING</p><h1 id="dashboard-title">Growing <em>together.</em></h1><p>Your volunteer register for the UiTM Green Campus programme.</p></div>
+        <div><p class="eyebrow">ORGANISER WORKSPACE <span aria-hidden="true">/</span> OVERVIEW</p><h1 id="dashboard-title">Growing <em>together.</em></h1><p>A little organisation. A greener campus.</p></div>
         <a class="text-link" href="<%= request.getContextPath() %>/">View public website <span aria-hidden="true">&nearr;</span></a>
     </section>
     <section class="dashboard-stats" aria-label="Registration overview">
-        <article><span class="stat-label">REGISTERED VOLUNTEERS</span><strong><%= volunteers.size() %></strong><span>Ready to make a difference</span></article>
-        <article><span class="stat-label">PROGRAMS REPRESENTED</span><strong><%= programs %></strong><span>A shared campus effort</span></article>
-        <article class="event-stat"><span class="stat-label">NEXT SHARED ACTION</span><strong>16 January 2027</strong><span>Amphitheatre, UiTM Shah Alam &middot; Demo schedule</span></article>
+        <article class="metric-card">
+            <div class="stat-heading"><span class="stat-label">Registered volunteers</span><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg></span></div>
+            <strong class="stat-value"><%= volunteers.size() %></strong>
+            <p class="stat-caption"><span class="stat-dot" aria-hidden="true"></span><%= volunteers.isEmpty() ? "Waiting for the first sign-up" : "Part of our planting community" %></p>
+        </article>
+        <article class="metric-card">
+            <div class="stat-heading"><span class="stat-label">Programs represented</span><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm4 3v6c3 3 7 3 10 0v-6m4-3v9"/></svg></span></div>
+            <strong class="stat-value"><%= programs %></strong>
+            <p class="stat-caption">Different courses. One shared purpose.</p>
+        </article>
+        <article class="event-stat">
+            <div class="stat-heading"><span class="stat-label">Next planting day</span><span class="schedule-badge">Demo schedule</span></div>
+            <div class="event-details"><time class="event-calendar" datetime="2027-01-16"><span>JAN</span><strong>16</strong></time><div><h2>Small actions.<br>Lasting roots.</h2><p>Saturday, 16 January 2027</p></div></div>
+            <p class="event-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Amphitheatre, UiTM Shah Alam</p>
+        </article>
     </section>
     <section class="volunteer-panel" aria-labelledby="volunteer-title">
-        <div class="volunteer-heading"><div><p class="eyebrow">THE REGISTER</p><h2 id="volunteer-title">Our volunteers.</h2></div><span class="dashboard-time-note">Registration times shown in MYT</span></div>
+        <div class="volunteer-heading"><div><div class="register-title"><h2 id="volunteer-title">Volunteer register</h2><span class="register-count"><%= volunteers.size() %><span class="sr-only"> registrations</span></span></div><p>Everyone joining the next chapter of a greener campus.</p></div><span class="dashboard-time-note"><span aria-hidden="true">MYT</span> Kuala Lumpur time</span></div>
         <div class="dashboard-filters" id="dashboard-filters" hidden>
             <label for="filter-program">Program<select id="filter-program"><option value="">All programs</option></select></label>
             <label for="filter-shirt">T-shirt size<select id="filter-shirt"><option value="">All sizes</option></select></label>
-            <button type="button" class="text-link" id="clear-filters">Clear filters</button>
-            <p>Tip: hold Shift to sort by more than one column.</p>
+            <button type="button" class="text-link" id="clear-filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg>Reset filters</button>
+            <p><kbd>Shift</kbd> + click a heading to sort multiple columns</p>
         </div>
         <div class="table-container">
             <table id="volunteers-table" class="display">

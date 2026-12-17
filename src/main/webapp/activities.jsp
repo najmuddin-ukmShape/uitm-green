@@ -9,7 +9,7 @@
     <meta name="description" content="Plan your UiTM tree planting day: check in, prepare the soil, plant and tag your sapling, then water and celebrate. Know what to bring.">
     <title>Activities &amp; Guidelines | UiTM Green Campus</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=23">
+    <link rel="stylesheet" href="assets/css/landing.css?v=25">
     <link rel="stylesheet" href="assets/css/pages.css?v=4">
     <script src="assets/js/landing.js?v=9" defer></script>
 </head>

@@ -9,9 +9,10 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Admin Login | UiTM Green Campus</title>
     <link rel="icon" href="<%= request.getContextPath() %>/assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/landing.css?v=22">
-    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/login.css?v=3">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/landing.css?v=25">
+    <link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/login.css?v=5">
     <script src="<%= request.getContextPath() %>/assets/js/login.js?v=3" defer></script>
+    <script src="<%= request.getContextPath() %>/assets/js/admin-motion.js?v=1" defer></script>
 </head>
 <body class="login-page">
     <a class="skip-link" href="#login-main">Skip to sign in</a>

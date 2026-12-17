@@ -9,7 +9,7 @@
     <meta name="description" content="Small actions, a greener campus. Discover the UiTM Green Campus Initiative and its tree planting volunteer programme at UiTM Shah Alam.">
     <title>UiTM Green Campus | Small actions. A greener campus.</title>
     <link rel="icon" href="assets/images/leaf.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/landing.css?v=23">
+    <link rel="stylesheet" href="assets/css/landing.css?v=25">
     <script src="assets/js/landing.js?v=9" defer></script>
 </head>
 <body>

@@ -6,10 +6,11 @@
         lengthMenu:[10, 25, 50, 100],
         columnDefs:[{ targets:[0, 4], type:'string' }],
         language:{
-            search:'Search volunteers:',
-            lengthMenu:'Show _MENU_ volunteers',
-            emptyTable:'No volunteers yet. New registrations will appear here.',
-            zeroRecords:'No volunteers match your search or filters.',
+            search:'Search volunteers',
+            searchPlaceholder:'Name, student ID or program',
+            lengthMenu:'Volunteers per page _MENU_',
+            emptyTable:'<div class="register-empty"><span class="empty-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M32 7C12 4 5 13 8 25c3 12 23 13 25-1 1-6 0-12-1-17Z"/><path d="m14 17 12 13M19 22l1-8M24 27l7-1"/></svg></span><strong>Every movement starts with one.</strong><span>No volunteers yet. New registrations will appear here.</span></div>',
+            zeroRecords:'<div class="register-empty register-empty-filtered"><strong>No matching volunteers</strong><span>Try another search or reset your filters.</span></div>',
             info:'Showing _START_ to _END_ of _TOTAL_ volunteers',
             infoEmpty:'No volunteers to display'
         }

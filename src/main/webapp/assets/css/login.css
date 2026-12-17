@@ -66,7 +66,7 @@
 .login-field label { margin-bottom:8px; }
 .login-field input { display:block; }
 .login-password-wrap { position:relative; }
-.login-password-wrap input { padding-right:46px; }
+.login-page .login-fields .login-password-wrap input { padding-right:46px; }
 .login-password-toggle { position:absolute; top:4px; bottom:4px; right:4px; width:34px; padding:0 8px; border:0; border-radius:5px; background:transparent; color:#737c72; }
 .login-password-toggle svg { display:block; width:18px; height:18px; }
 .login-eye-slash { display:none; }
@@ -101,13 +101,4 @@
     .login-context h2 { font-size:28px; letter-spacing:-1.2px; }
     .login-context-description { font-size:13px; }
     .login-introduction { margin-bottom:26px; }
-}
-
-@media(prefers-reduced-motion:no-preference) {
-    .login-form-inner { animation:login-arrive .55s ease-out both; }
-    .login-form-inner:focus-within { animation:none; }
-    @keyframes login-arrive {
-        from { opacity:0; transform:translateY(10px); }
-        to { opacity:1; transform:none; }
-    }
 }
